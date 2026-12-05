@@ -1,0 +1,64 @@
+---
+// Life hub: three cards, one per Life page.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Val from '../../components/Val.astro';
+import { site, lifePages } from '../../data/site';
+import { findImage } from '../../lib/images';
+
+// Card photos are picked up by file name: src/assets/life/<key>.jpg
+const cards = lifePages.map((page) => ({ ...page, image: findImage(`life/${page.key}`) }));
+---
+
+<BaseLayout
+  title="Life"
+  description="What I do outside engineering: volunteering, fitness, and travel and riding."
+  active="life"
+>
+  <h1>Beyond engineering</h1>
+  <p class="lede"><Val value={site.lifeIntro} /></p>
+
+  <ul class="grid-3 cards">
+    {
+      cards.map((card, i) => (
+        <li>
+          <a class="card lift" href={card.href}>
+            {/* The photo is decoration here: the link is named by its text. */}
+            <div aria-hidden={card.image ? undefined : 'true'}>
+              <Photo
+                src={card.image}
+                label="photo"
+                ratio="6/5"
+                sizes="(min-width: 40rem) 300px, 100vw"
+                eager={i === 0}
+              />
+            </div>
+            <h2 class="title">
+              {card.label} <Icon name="arrow-right" size={18} class="inline-icon" />
+            </h2>
+            <p class="support">{card.line}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .cards {
+    margin-top: var(--s-6);
+  }
+  .card {
+    display: block;
+  }
+  .title {
+    margin-top: var(--s-3);
+  }
+  .title :global(.icon) {
+    color: var(--accent);
+  }
+  .support {
+    margin-top: var(--s-1);
+  }
+</style>

@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Design tokens. Source of truth: the approved design PDF.
+   ========================================================================== */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallbacks so the swap from system font to web font does not
+   move anything (no layout shift). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 116.77%;
+  ascent-override: 86.16%;
+  descent-override: 23.47%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* colour: light */
+  --paper: #faf7f2;
+  --ink: #2b2a27;
+  --muted: #57534c;
+  --accent: #9a4a22;
+  --line: #e2dccf;
+  --card: #f0e9dc;
+  --on-accent: #faf7f2; /* text on an accent-filled button */
+
+  /* type */
+  --font-head: 'Lora', 'Lora Fallback', Georgia, 'Times New Roman', serif;
+  --font-text: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-support: 0.96875rem; /* 15.5px */
+  --fs-small: 0.875rem; /* 14px, the floor */
+  --fs-row: 1.125rem; /* 18px, row and card titles */
+  --fs-h1: clamp(2rem, 1.55rem + 2vw, 2.625rem); /* 32 to 42px */
+  --lh-body: 1.6;
+
+  /* space and shape */
+  --wrap: 60rem; /* 960px content column */
+  --gutter: 1.25rem;
+  --measure: 38rem; /* about 70 characters of 17px body text */
+  --measure-sm: 34rem; /* the same line length for 15.5px text */
+  --r-card: 12px;
+  --r-ctl: 8px;
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+
+  /* motion */
+  --fade: 160ms ease;
+  --lift: -2px;
+
+  color-scheme: light;
+}
+
+/* Dark values. Applied when the system asks for dark and the visitor has not
+   chosen light, or when the visitor has chosen dark with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1b1a18;
+    --ink: #ede8df;
+    --muted: #b5afa3;
+    --accent: #e0915f;
+    --line: #38342e;
+    --card: #29261f;
+    --on-accent: #1b1a18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #1b1a18;
+  --ink: #ede8df;
+  --muted: #b5afa3;
+  --accent: #e0915f;
+  --line: #38342e;
+  --card: #29261f;
+  --on-accent: #1b1a18;
+  color-scheme: dark;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  /* Keeps a focused or targeted element clear of the floating dock. */
+  scroll-padding-bottom: 6rem;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+main {
+  padding-block: var(--s-6) calc(var(--s-8) + 4.5rem); /* room for the dock */
+}
+@media (min-width: 48rem) {
+  main {
+    padding-top: var(--s-7);
+  }
+}
+.section {
+  margin-top: var(--s-7);
+}
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: var(--s-5);
+}
+@media (min-width: 40rem) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 56rem) {
+  .grid-2 {
+    gap: var(--s-7);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Type
+   ========================================================================== */
+h1 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lede {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin-top: var(--s-3);
+}
+.muted {
+  color: var(--muted);
+}
+.support {
+  font-size: var(--fs-support);
+  color: var(--muted);
+}
+.label {
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--accent);
+  margin-bottom: var(--s-3);
+}
+.title {
+  font-size: var(--fs-row);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.num {
+  font-family: var(--font-head);
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+}
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--fade);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link .icon,
+.inline-icon {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+.bullets {
+  color: var(--muted);
+}
+.bullets > li {
+  position: relative;
+  padding-left: 1.1em;
+}
+.bullets > li::before {
+  content: '';
+  position: absolute;
+  left: 0.15em;
+  top: 0.68em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.steps {
+  color: var(--muted);
+  counter-reset: step;
+}
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 1.5em;
+}
+.steps > li::before {
+  content: counter(step) '.';
+  position: absolute;
+  left: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Shared pieces
+   ========================================================================== */
+
+/* Line-separated rows: home lists, writing list, contact list. */
+.rows > li {
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+}
+.row .title,
+.row > span:first-child {
+  transition: color var(--fade);
+}
+.row-meta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-support);
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.row-meta .icon,
+.row > .icon {
+  color: var(--accent);
+  flex: none;
+}
+.row > .icon {
+  align-self: center;
+}
+a.row:hover .title,
+a.row:hover > span:first-child {
+  color: var(--accent);
+}
+/* Small outlined chips: stack, tools, coursework. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  color: var(--muted);
+  background: transparent;
+}
+
+/* Buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 2.875rem; /* 46px touch target */
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-support);
+  font-weight: 450;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    transform var(--fade),
+    border-color var(--fade),
+    background-color var(--fade);
+}
+.btn:hover {
+  transform: translateY(var(--lift));
+  border-color: var(--muted);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 550;
+}
+.btn-primary:hover {
+  border-color: var(--accent);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* Cards that lift a little on hover. */
+.lift {
+  transition: transform var(--fade);
+}
+a.lift:hover {
+  transform: translateY(var(--lift));
+}
+
+/* Unknown values. A number that is not known yet shows as a dash, as in the
+   design. Text that is not written yet shows with a TODO marker. */
+.dash {
+  color: var(--accent);
+}
+.todo {
+  text-decoration: underline dashed;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.todo-mark {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0 0.4em;
+  border: 1px dashed var(--muted);
+  border-radius: 4px;
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  vertical-align: 0.08em;
+}
+
+/* Back link above a page title, e.g. "← Projects". */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-support);
+  color: var(--accent);
+  min-height: 1.75rem;
+  position: relative;
+}
+/* Extends the tap area to 44px without moving the layout. */
+.back::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
+}
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Motion: fades and a small lift only. Page changes use native cross-document
+   view transitions. All of it is switched off for reduced motion.
+   ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 180ms;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover,
+  a.lift:hover {
+    transform: none;
+  }
+}

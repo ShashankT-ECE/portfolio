@@ -1,0 +1,151 @@
+---
+// Writing: the Hashnode posts, read at build time. Each row opens the post on
+// Hashnode. With no posts yet, a short note and a link to the profile instead.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { getPosts, formatPostDate } from '../lib/hashnode';
+
+const posts = await getPosts();
+const profile = site.links.hashnode;
+---
+
+<BaseLayout
+  active="writing"
+  title="Writing"
+  description={`Where ${site.name} writes: posts published on Hashnode.`}
+>
+  <h1>Writing</h1>
+  <p class="lede">{site.writingIntro}</p>
+
+  {
+    posts.length > 0 ? (
+      <>
+        <ul class="rows posts">
+          {posts.map((post) => (
+            <li>
+              <a class="row post" href={post.url} rel="noopener">
+                <span class="title">{post.title}</span>{' '}
+                <time class="post-date" datetime={post.publishedAt}>
+                  {formatPostDate(post.publishedAt)}
+                </time>{' '}
+                {post.brief && <span class="post-brief">{post.brief}</span>}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        {profile && (
+          <p class="more">
+            <a class="link" href={profile} rel="me noopener">
+              All posts on Hashnode <Icon name="arrow-up-right" size={16} />
+            </a>
+          </p>
+        )}
+      </>
+    ) : (
+      <div class="empty">
+        <p class="muted">I haven't published anything yet. Posts will show up here when I do.</p>
+        {profile && (
+          <p class="more">
+            <a class="link" href={profile} rel="me noopener">
+              My Hashnode profile <Icon name="arrow-up-right" size={16} />
+            </a>
+          </p>
+        )}
+      </div>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .posts {
+    margin-top: var(--s-5);
+  }
+
+  /* One link per post. Phones: title and arrow, then the date, then the
+     summary. Wider screens: date and arrow sit on the right of the title. */
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title icon'
+      'date date'
+      'brief brief';
+    /* No row gap: a post with no summary must not leave an empty track gap. */
+    gap: 0 var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-5);
+  }
+  .post .title {
+    grid-area: title;
+    max-width: 40rem; /* about 75 characters at 18px */
+    overflow-wrap: anywhere;
+    transition: color var(--fade);
+  }
+  .post-date {
+    grid-area: date;
+    margin-top: var(--s-1);
+    font-size: var(--fs-support);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .post-brief {
+    grid-area: brief;
+    margin-top: var(--s-2);
+    max-width: var(--measure-sm);
+    font-size: var(--fs-support);
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    /* At most two lines. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .post :global(.icon) {
+    grid-area: icon;
+    align-self: start;
+    /* Centre the 16px arrow on the first line of the title. */
+    margin-top: calc((var(--fs-row) * 1.35 - 1rem) / 2);
+    color: var(--accent);
+  }
+
+  @media (min-width: 40rem) {
+    .post {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'title date icon'
+        'brief . .';
+      column-gap: var(--s-2);
+    }
+    .post .title {
+      margin-right: var(--s-4);
+    }
+    .post-date {
+      margin-top: 0;
+    }
+    .post-brief {
+      margin-top: var(--s-1);
+      margin-right: var(--s-4);
+    }
+  }
+
+  .more {
+    margin-top: var(--s-2);
+    font-size: var(--fs-support);
+  }
+  .more .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem; /* 44px touch target */
+  }
+
+  .empty {
+    margin-top: var(--s-6);
+    max-width: var(--measure);
+  }
+</style>

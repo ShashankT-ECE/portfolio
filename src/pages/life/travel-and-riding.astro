@@ -1,0 +1,132 @@
+---
+// The bike on top, then a grid of places.
+// Data: src/data/bike.ts and src/content/places/.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LifeNav from '../../components/LifeNav.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Val from '../../components/Val.astro';
+import { bike } from '../../data/bike';
+import { findImage } from '../../lib/images';
+import { isEmpty } from '../../lib/todo';
+
+const mods = bike.mods.filter((mod) => !isEmpty(mod));
+const km = bike.kmRidden === null ? null : bike.kmRidden.toLocaleString('en-IN');
+const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+const placeSizes = '(min-width: 56rem) 220px, (min-width: 40rem) 45vw, 45vw';
+---
+
+<BaseLayout
+  title="Travel and riding"
+  description="The bike I ride, what I have changed on it, and the places I have been."
+  active="life"
+>
+  <a class="back" href="/life/"><Icon name="arrow-left" size={16} /> Life</a>
+  <h1>Travel and riding</h1>
+  <LifeNav current="travel-and-riding" />
+
+  <div class="top">
+    <Photo
+      src={findImage('life/bike')}
+      alt="My bike"
+      label="bike photo"
+      ratio="16/9"
+      eager
+      sizes="(min-width: 40rem) 520px, 100vw"
+    />
+    <section>
+      <h2 class="label">The bike</h2>
+      <p class="title"><Val value={bike.model} /></p>
+      {
+        mods.length > 0 && (
+          <ul class="bullets mods">
+            {mods.map((mod) => (
+              <li>
+                <Val value={mod} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="support km"><Val value={km} /> km ridden</p>
+    </section>
+  </div>
+
+  <section class="section">
+    <h2 class="label">Places</h2>
+    {
+      places.length > 0 ? (
+        <ul class="grid-4 places">
+          {places.map(({ data }) => (
+            <li>
+              <figure>
+                <Photo src={data.photo} alt={data.photoAlt} ratio="3/2" sizes={placeSizes} />
+                <figcaption class="support">
+                  <span class="name">{data.name}</span> · {data.year}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <p class="support todo-line">
+            <Val value="TODO: add places with a photo and a year." />
+          </p>
+          {/* Empty tiles show the layout; the line above already says what is missing. */}
+          <ul class="grid-4 places" aria-hidden="true">
+            {[1, 2, 3, 4].map(() => (
+              <li>
+                <figure>
+                  <Photo label="photo" ratio="3/2" sizes={placeSizes} />
+                  <figcaption class="support">Place · year</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .top {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .top .title {
+    margin-top: var(--s-4);
+  }
+  .mods,
+  .km {
+    margin-top: var(--s-3);
+  }
+  /* The dash is the colour of the text here, as in the design. */
+  .km :global(.dash) {
+    color: inherit;
+  }
+  .todo-line {
+    margin-bottom: var(--s-4);
+  }
+  figcaption {
+    margin-top: var(--s-2);
+  }
+  .name {
+    color: var(--ink);
+  }
+  @media (max-width: 39.99rem) {
+    .places {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-5) var(--s-4);
+    }
+  }
+  @media (min-width: 40rem) {
+    .top {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 41fr);
+      gap: var(--s-6);
+      align-items: start;
+    }
+  }
+</style>

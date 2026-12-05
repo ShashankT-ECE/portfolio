@@ -1,0 +1,18 @@
+---
+// A row of small outlined chips. Renders nothing for an empty list.
+interface Props {
+  items?: readonly string[];
+  /** Accessible name for the list, e.g. "Stack". */
+  label?: string;
+  class?: string;
+}
+const { items = [], label, class: cls } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <ul class:list={['tags', cls]} aria-label={label}>
+      {items.map((item) => <li class="tag">{item}</li>)}
+    </ul>
+  )
+}

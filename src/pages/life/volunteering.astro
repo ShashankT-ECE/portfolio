@@ -1,0 +1,108 @@
+---
+// One block per organisation in src/content/volunteering/.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LifeNav from '../../components/LifeNav.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Val from '../../components/Val.astro';
+import { isEmpty } from '../../lib/todo';
+
+const entries = (await getCollection('volunteering')).sort((a, b) => a.data.order - b.data.order);
+const orgs = entries.map((entry) => entry.data.org).join(', ');
+const description = orgs ? `Where I have volunteered: ${orgs}.` : 'Where I have volunteered.';
+---
+
+<BaseLayout title="Volunteering" description={description} active="life">
+  <a class="back" href="/life/"><Icon name="arrow-left" size={16} /> Life</a>
+  <h1>Volunteering</h1>
+  <LifeNav current="volunteering" />
+
+  {
+    entries.length > 0 && (
+      <div class="orgs">
+        {entries.map(({ data }) => {
+          const points = data.points.filter((point) => !isEmpty(point));
+          return (
+            <article class="org">
+              <Photo
+                src={data.photo}
+                alt={data.photoAlt}
+                label={data.photoLabel}
+                ratio="5/3"
+                sizes="(min-width: 40rem) 260px, 100vw"
+              />
+              <div class="text">
+                <div class="head">
+                  <h2 class="title">{data.org}</h2>
+                  <span class="support meta">
+                    <span class="sep">{' · '}</span>
+                    <Val value={data.role} />
+                    {' · '}
+                    <Val value={data.years} />
+                  </span>
+                </div>
+                {points.length === 1 && (
+                  <p class="what muted">
+                    <Val value={points[0]} />
+                  </p>
+                )}
+                {points.length > 1 && (
+                  <ul class="what bullets">
+                    {points.map((point) => (
+                      <li>
+                        <Val value={point} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .org {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+  }
+  .org + .org {
+    border-top: 1px solid var(--line);
+  }
+  .org:last-child {
+    padding-bottom: 0;
+  }
+  /* Phones: role and years sit on their own line under the name. */
+  .meta {
+    display: block;
+    margin-top: var(--s-1);
+  }
+  .sep {
+    display: none;
+  }
+  .what {
+    margin-top: var(--s-2);
+    max-width: var(--measure-sm);
+  }
+  @media (min-width: 40rem) {
+    .org {
+      grid-template-columns: 16.25rem minmax(0, 1fr); /* 260px photo */
+      gap: var(--s-6);
+      align-items: start;
+    }
+    .text {
+      padding-top: var(--s-1);
+    }
+    /* Wider screens: name, role and years on one line, as in the design. */
+    .head .title,
+    .meta,
+    .sep {
+      display: inline;
+    }
+  }
+</style>

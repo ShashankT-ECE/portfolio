@@ -1,0 +1,143 @@
+---
+// /projects/: every project in one list, with a tag filter.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectRow from '../../components/projects/ProjectRow.astro';
+import { projectTags, site } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// "AI tooling" -> "ai-tooling": used in data attributes and in the address (#ai-tooling).
+const slug = (tag: string) => tag.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const chips = [{ label: 'All', key: '' }, ...projectTags.map((tag) => ({ label: tag, key: slug(tag) }))];
+---
+
+<BaseLayout
+  title="Projects"
+  description={`Projects by ${site.name}: ${projectTags.join(', ')}.`}
+  active="projects"
+>
+  <h1>Projects</h1>
+
+  {
+    projects.length > 0 && (
+      <>
+        {/* Shown only when JavaScript is on. Without it every project is listed. */}
+        <div class="filter" role="group" aria-label="Filter projects by tag" data-filter>
+          {chips.map((chip) => (
+            <button class="chip" type="button" data-tag={chip.key} aria-pressed={chip.key === '' ? 'true' : 'false'}>
+              {chip.label}
+            </button>
+          ))}
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status />
+
+        <ul class="plist">
+          {projects.map((project) => (
+            <li data-tags={project.data.tags.map(slug).join(' ')}>
+              <ProjectRow project={project} />
+            </li>
+          ))}
+        </ul>
+        <p class="none muted" data-filter-none hidden>
+          No projects with this tag yet.
+        </p>
+      </>
+    )
+  }
+
+  <script is:inline>
+    // Tag filter: hides the rows that do not carry the chosen tag.
+    (function () {
+      var box = document.querySelector('[data-filter]');
+      if (!box) return;
+      var chips = box.querySelectorAll('button');
+      var rows = document.querySelectorAll('[data-tags]');
+      var status = document.querySelector('[data-filter-status]');
+      var none = document.querySelector('[data-filter-none]');
+      function show(tag, say) {
+        var n = 0;
+        rows.forEach(function (row) {
+          row.hidden = tag !== '' && row.dataset.tags.split(' ').indexOf(tag) < 0;
+          if (!row.hidden) n++;
+        });
+        chips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', String(chip.dataset.tag === tag));
+        });
+        none.hidden = n > 0;
+        if (say) status.textContent = n + (n === 1 ? ' project shown' : ' projects shown');
+      }
+      // /projects/#fpga opens with that tag chosen. Other anchors are left alone.
+      function fromHash(say) {
+        var tag = location.hash.slice(1);
+        for (var i = 0; i < chips.length; i++) if (chips[i].dataset.tag === tag) return show(tag, say);
+      }
+      box.addEventListener('click', function (e) {
+        var chip = e.target.closest('button');
+        if (!chip) return;
+        var tag = chip.dataset.tag;
+        show(tag, true);
+        history.replaceState(null, '', tag ? '#' + tag : location.pathname + location.search);
+      });
+      addEventListener('hashchange', function () {
+        fromHash(true);
+      });
+      fromHash(false);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .filter {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-5);
+  }
+  :global(.js) .filter {
+    display: flex;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.25rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    background: transparent;
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color var(--fade),
+      border-color var(--fade);
+  }
+  .chip:hover {
+    border-color: var(--muted);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  /* With a mouse the chips can be the size the design shows. */
+  @media (min-width: 48rem) and (pointer: fine) {
+    .chip {
+      min-height: 2.25rem;
+    }
+  }
+
+  .plist {
+    margin-top: var(--s-3);
+  }
+  .plist > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .plist > li[hidden] {
+    display: none;
+  }
+  .none {
+    margin-top: var(--s-5);
+  }
+</style>

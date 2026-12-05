@@ -1,0 +1,217 @@
+---
+// Home: photo, name, short about, then quick routes into everything else.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Val from '../components/Val.astro';
+import { site, lifePages } from '../data/site';
+import { resumeHref } from '../lib/files';
+import { findImage } from '../lib/images';
+import { getPosts, formatPostDate } from '../lib/hashnode';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured && !data.soon)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const work = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+const [latest] = await getPosts();
+---
+
+<BaseLayout description={site.description}>
+  <header class="hero">
+    <div class="hero-photo">
+      <Photo
+        round
+        ratio="1/1"
+        src={findImage('profile')}
+        alt={site.name}
+        label="photo"
+        eager
+        sizes="140px"
+        widths={[140, 280, 420]}
+      />
+    </div>
+    <div class="hero-text">
+      <h1>{site.name}</h1>
+      <p class="hero-about"><Val value={site.about} /></p>
+      <div class="btn-row hero-actions">
+        <Button href={resumeHref()} variant="primary" download>Download resume</Button>
+        <Button href={site.videoResumeUrl} external>Video resume</Button>
+        <Button href={site.email ? `mailto:${site.email}` : ''}>{site.email}</Button>
+      </div>
+    </div>
+  </header>
+
+  {
+    (projects.length > 0 || work.length > 0) && (
+      <div class="section grid-2 routes">
+        {projects.length > 0 && (
+          <section aria-labelledby="home-projects">
+            <h2 class="label" id="home-projects">Selected projects</h2>
+            <ul class="rows">
+              {projects.map((project) => (
+                <li>
+                  <a class="row" href={`/projects/${project.id}/`}>
+                    <Val value={project.data.shortTitle ?? project.data.title} class="title" />
+                    <Icon name="arrow-right" size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="link more" href="/projects/">All projects <Icon name="arrow-right" size={16} /></a>
+          </section>
+        )}
+        {work.length > 0 && (
+          <section aria-labelledby="home-work">
+            <h2 class="label" id="home-work">Experience</h2>
+            <ul class="rows">
+              {work.map((job) => (
+                <li>
+                  <a class="row" href={`/work/#${job.id}`}>
+                    <Val value={job.data.shortName ?? job.data.company} class="title" />
+                    <Val value={job.data.period} class="row-meta" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="link more" href="/work/">All experience <Icon name="arrow-right" size={16} /></a>
+          </section>
+        )}
+      </div>
+    )
+  }
+
+  <section class="section" aria-labelledby="home-life">
+    <h2 class="label" id="home-life">Beyond engineering</h2>
+    <ul class="grid-3">
+      {
+        lifePages.map((page) => (
+          <li>
+            <a class="tile lift" href={page.href}>
+              <span class="tile-photo" aria-hidden={findImage(`life/${page.key}`) ? undefined : 'true'}>
+                <Photo
+                  src={findImage(`life/${page.key}`)}
+                  ratio="7/3"
+                  label="photo"
+                  sizes="(min-width: 40rem) 300px, 100vw"
+                />
+              </span>
+              <span class="title tile-title">{page.label}</span>
+              <span class="support tile-line">{page.line}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    latest && (
+      <section class="section" aria-labelledby="home-writing">
+        <h2 class="label" id="home-writing">Latest writing</h2>
+        <ul class="rows latest">
+          <li>
+            <a class="row" href={latest.url} rel="noopener">
+              <span class="title">{latest.title}</span>
+              <span class="row-meta">
+                <time datetime={latest.publishedAt}>{formatPostDate(latest.publishedAt)}</time>
+                <Icon name="arrow-up-right" size={16} />
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* Hero: photo above the text on phones, to its left from 40rem up. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+  .hero-photo {
+    flex: none;
+    width: 6rem; /* 96px */
+  }
+  .hero-text {
+    min-width: 0;
+  }
+  .hero h1 {
+    /* Larger than other pages: 34px on phones, 44px on desktop. */
+    font-size: clamp(2.125rem, 1.6rem + 2.2vw, 2.75rem);
+  }
+  .hero-about {
+    max-width: var(--measure);
+    margin-top: var(--s-3);
+    color: var(--muted);
+  }
+  .hero-actions {
+    margin-top: var(--s-5);
+  }
+  /* The email address is one long word: let it break rather than overflow. */
+  .hero-actions :global(.btn) {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  @media (min-width: 40rem) {
+    .hero {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 2.25rem;
+    }
+    .hero-photo {
+      width: 8.625rem; /* 138px */
+    }
+    .hero-text {
+      flex: 1;
+      padding-top: var(--s-1);
+    }
+  }
+
+  /* Project and experience lists. The last row has no line, as in the design. */
+  .routes {
+    row-gap: var(--s-6);
+  }
+  .routes .rows > li:last-child {
+    border-bottom: 0;
+  }
+  /* Same line height as the title, so rows with a date are exactly as tall as
+     rows with an arrow. */
+  .rows :global(.row-meta) {
+    line-height: 1.35;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem; /* 44px touch target */
+  }
+
+  /* Beyond engineering tiles. */
+  .tile-photo {
+    display: block;
+  }
+  .tile {
+    display: block;
+  }
+  .tile-title,
+  .tile-line {
+    display: block;
+  }
+  .tile-title {
+    margin-top: var(--s-3);
+    transition: color var(--fade);
+  }
+  .tile:hover .tile-title {
+    color: var(--accent);
+  }
+  .tile-line {
+    margin-top: 0.15rem;
+  }
+</style>

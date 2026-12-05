@@ -1,0 +1,99 @@
+---
+// The frame every page uses: head, top bar, main, dock.
+import '../styles/global.css';
+import TopBar from '../components/TopBar.astro';
+import Dock from '../components/Dock.astro';
+import Seo from '../components/Seo.astro';
+import { site, type NavKey } from '../data/site';
+
+interface Props {
+  /** Page name, e.g. "Projects". Leave out on the home page. */
+  title?: string;
+  /** One sentence for search results and link previews. */
+  description?: string;
+  /** Which top bar link to mark as current. */
+  active?: NavKey;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+const { title, description = site.description, active, ogType, noindex } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1a18" />
+    <script is:inline>
+      // Theme: system by default, the visitor's choice once they use the toggle.
+      // Runs before first paint so there is no flash.
+      (function () {
+        var d = document.documentElement;
+        var dark = matchMedia('(prefers-color-scheme: dark)');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light') d.dataset.theme = saved;
+        d.classList.add('js');
+        function current() {
+          return d.dataset.theme || (dark.matches ? 'dark' : 'light');
+        }
+        function sync() {
+          var isDark = current() === 'dark';
+          // Once the visitor has chosen a theme, the browser bar follows it.
+          if (d.dataset.theme) {
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            for (var m = 0; m < metas.length; m++) metas[m].content = isDark ? '#1b1a18' : '#faf7f2';
+          }
+          var buttons = document.querySelectorAll('[data-theme-toggle]');
+          for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(isDark));
+        }
+        sync();
+        document.addEventListener('DOMContentLoaded', sync);
+        dark.addEventListener('change', sync);
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (!t || !t.closest || !t.closest('[data-theme-toggle]')) return;
+          var next = current() === 'dark' ? 'light' : 'dark';
+          d.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <Seo title={fullTitle} description={description} ogType={ogType} noindex={noindex} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <TopBar active={active} />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <Dock />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 40;
+    padding: 0.6rem 1rem;
+    border-radius: var(--r-ctl);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: var(--fs-support);
+  }
+  .skip:focus {
+    top: 0.75rem;
+  }
+</style>

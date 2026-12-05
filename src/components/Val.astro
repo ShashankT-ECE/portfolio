@@ -1,0 +1,28 @@
+---
+// Shows a value that may not be known yet.
+//   null, undefined or ''   -> a dash, as in the design
+//   text starting with TODO -> the hint with a visible TODO marker
+//   anything else           -> the value as is
+// An optional unit is appended after a real value or a dash ("9.17 CGPA", "— kg").
+import { isEmpty, isTodo, todoHint } from '../lib/todo';
+
+interface Props {
+  value: string | number | null | undefined;
+  /** Appended after a real value or a dash, in a span with class "unit". */
+  unit?: string;
+  class?: string;
+}
+const { value, unit, class: cls } = Astro.props;
+const empty = isEmpty(value);
+const todo = isTodo(value);
+---
+
+{
+  empty ? (
+    <span class={cls}><span class="dash" title="To be added"><span aria-hidden="true">—</span><span class="sr-only">to be added</span></span>{unit && <span class="unit">{' '}{unit}</span>}</span>
+  ) : todo ? (
+    <span class:list={['todo', cls]}><span class="todo-mark">TODO</span>{todoHint(String(value))}</span>
+  ) : (
+    <span class={cls}>{value}{unit && <span class="unit">{' '}{unit}</span>}</span>
+  )
+}
