@@ -68,10 +68,10 @@ if (src) {
       pictureAttributes={{ class: `photo ${round ? 'photo-round ' : ''}${cls ?? ''}`, style: `aspect-ratio:${rw}/${rh || 1}` }}
     />
   ) : (
-    <div class:list={['photo', 'photo-empty', round && 'photo-round', cls]} style={`aspect-ratio:${rw}/${rh || 1}`} role="img" aria-label={`Placeholder for ${label}`}>
+    <span class:list={['photo', 'photo-empty', round && 'photo-round', cls]} style={`aspect-ratio:${rw}/${rh || 1}`} role="img" aria-label={`Placeholder for ${label}`}>
       <Icon name="image" size={20} />
       <span>{label}</span>
-    </div>
+    </span>
   )
 }
 
