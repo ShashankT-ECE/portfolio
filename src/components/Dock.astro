@@ -1,0 +1,83 @@
+---
+// Floating dock at the bottom of every page: Home and the four profiles.
+import Icon, { type IconName } from './Icon.astro';
+import { site } from '../data/site';
+
+const items: { label: string; href: string; icon: IconName; external?: boolean }[] = [
+  { label: 'Home', href: '/', icon: 'home' },
+  { label: 'GitHub', href: site.links.github, icon: 'github', external: true },
+  { label: 'LinkedIn', href: site.links.linkedin, icon: 'linkedin', external: true },
+  { label: 'X', href: site.links.x, icon: 'x', external: true },
+  { label: 'Hashnode', href: site.links.hashnode, icon: 'hashnode', external: true },
+];
+const isHome = Astro.url.pathname === '/';
+---
+
+<nav class="dock" aria-label="Quick links">
+  <ul>
+    {
+      items
+        .filter((item) => item.href)
+        .map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-label={item.label}
+              title={item.label}
+              rel={item.external ? 'me noopener' : undefined}
+              aria-current={item.icon === 'home' && isHome ? 'page' : undefined}
+            >
+              <Icon name={item.icon} size={21} />
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .dock {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    view-transition-name: dock;
+  }
+  ul {
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--muted);
+    transition:
+      color var(--fade),
+      transform var(--fade);
+  }
+  a:hover {
+    color: var(--ink);
+    transform: translateY(var(--lift));
+  }
+  a[aria-current='page'] {
+    color: var(--ink);
+  }
+  a:focus-visible {
+    outline-offset: -2px;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a:hover {
+      transform: none;
+    }
+  }
+</style>

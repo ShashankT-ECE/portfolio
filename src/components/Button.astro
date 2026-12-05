@@ -1,0 +1,27 @@
+---
+// A link styled as a button. Renders nothing when href is empty, so a button
+// with no destination (for example the video resume) hides itself.
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'default';
+  /** Adds the download attribute, for the resume PDF. */
+  download?: boolean;
+  /** Marks a link that leaves the site. */
+  external?: boolean;
+  class?: string;
+}
+const { href, variant = 'default', download = false, external = false, class: cls } = Astro.props;
+---
+
+{
+  href && (
+    <a
+      class:list={['btn', variant === 'primary' && 'btn-primary', cls]}
+      href={href}
+      download={download ? '' : undefined}
+      rel={external ? 'noopener' : undefined}
+    >
+      <slot />
+    </a>
+  )
+}

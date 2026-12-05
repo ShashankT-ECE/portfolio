@@ -1,0 +1,22 @@
+---
+// Head tags for search and sharing. Owned by the SEO task.
+import { site } from '../data/site';
+
+export interface SeoProps {
+  /** Full <title> text. */
+  title: string;
+  description: string;
+  /** Open Graph type. Default "website". */
+  ogType?: 'website' | 'article' | 'profile';
+  /** true keeps the page out of search results (404). */
+  noindex?: boolean;
+}
+type Props = SeoProps;
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
