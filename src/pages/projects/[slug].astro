@@ -1,0 +1,323 @@
+---
+// /projects/<folder name>/: one page per project, always in the same order.
+// A block with no data is left out. Photos that are not there yet show as
+// labelled placeholder boxes.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Val from '../../components/Val.astro';
+import Tags from '../../components/Tags.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { isEmpty, isTodo } from '../../lib/todo';
+
+export async function getStaticPaths() {
+  // Projects marked `soon` have no page.
+  const pages = (await getCollection('projects', ({ data }) => !data.soon)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return pages.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: pages[i - 1], next: pages[i + 1] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  prev?: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
+}
+const { project, prev, next } = Astro.props;
+const p = project.data;
+
+const links = p.links.filter((link) => !isEmpty(link.url));
+const hasText = p.problem.length > 0 || p.howItWorks.length > 0;
+// A placeholder box on its own does not keep a section: it needs words or a real image.
+const showHow = hasText || Boolean(p.architecture);
+const showResults = !isEmpty(p.resultsText) || Boolean(p.resultsImage);
+
+const description = isTodo(p.tagline) || isEmpty(p.tagline) ? `${p.title}, a project by ${site.name}.` : p.tagline;
+---
+
+<BaseLayout title={p.title} description={description} active="projects" ogType="article">
+  <a class="back" href="/projects/"><Icon name="arrow-left" size={16} />Projects</a>
+  <h1>{p.title}</h1>
+  {!isEmpty(p.summary) && <p class="lede"><Val value={p.summary} /></p>}
+
+  <div class="hero">
+    <Photo src={p.hero} alt={p.heroAlt} label={p.heroLabel} ratio="5/2" eager sizes="(min-width: 64rem) 960px, 100vw" />
+  </div>
+
+  {
+    p.numbers.length > 0 && (
+      <section class="numbers-block">
+        <h2 class="sr-only">Key numbers</h2>
+        <dl class:list={['numbers', p.numbers.length === 3 && 'numbers-3']}>
+          {p.numbers.map((n) => (
+            <div class="number">
+              <dt><Val value={n.label} /></dt>
+              <dd><Val value={n.value} class="num" /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+
+  {
+    showHow && (
+      <div class="section grid-2">
+        {hasText && (
+          <div class="how-text">
+            {p.problem.length > 0 && (
+              <section>
+                <h2 class="label">The problem</h2>
+                <ul class="bullets">
+                  {p.problem.map((item) => <li><Val value={item} /></li>)}
+                </ul>
+              </section>
+            )}
+            {p.howItWorks.length > 0 && (
+              <section>
+                <h2 class="label">How it works</h2>
+                <ol class="steps">
+                  {p.howItWorks.map((item) => <li><Val value={item} /></li>)}
+                </ol>
+              </section>
+            )}
+          </div>
+        )}
+        <section>
+          <h2 class="label">Architecture</h2>
+          <Photo
+            src={p.architecture}
+            alt={p.architectureAlt}
+            label={p.architectureLabel}
+            ratio="2/1"
+            sizes="(min-width: 40rem) 460px, 100vw"
+          />
+        </section>
+      </div>
+    )
+  }
+
+  {
+    showResults && (
+      <section class="section">
+        <h2 class="label">Results</h2>
+        <div class="grid-2 results">
+          <Photo
+            src={p.resultsImage}
+            alt={p.resultsAlt}
+            label={p.resultsLabel}
+            ratio="5/2"
+            sizes="(min-width: 40rem) 460px, 100vw"
+          />
+          {!isEmpty(p.resultsText) && <p class="muted"><Val value={p.resultsText} /></p>}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.gallery.length > 0 && (
+      <section class="section">
+        <h2 class="label">Gallery</h2>
+        <ul class="grid-3 gallery">
+          {p.gallery.map((g) => (
+            <li>
+              <Photo src={g.image} alt={g.alt} label={g.label} ratio="3/2" sizes="(min-width: 64rem) 300px, (min-width: 40rem) 30vw, 100vw" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    (p.stack.length > 0 || links.length > 0) && (
+      <div class="meta">
+        <Tags items={p.stack} label="Stack" />
+        {links.length > 0 && (
+          <ul class="links" aria-label="Links">
+            {links.map((link) => (
+              <li>
+                <a class="link" href={link.url} rel="noopener">{link.label}<Icon name="arrow-up-right" size={16} /></a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )
+  }
+
+  {
+    (prev || next) && (
+      <nav class="more" aria-label="More projects">
+        {prev && (
+          <a class="more-prev" href={`/projects/${prev.id}/`}>
+            <Icon name="arrow-left" size={16} />
+            <span>Previous: {prev.data.title}</span>
+          </a>
+        )}
+        {next && (
+          <a class="more-next" href={`/projects/${next.id}/`}>
+            <span>Next: {next.data.title}</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    margin-top: var(--s-5);
+  }
+  @media (min-width: 48rem) {
+    .hero {
+      margin-top: var(--s-6);
+    }
+  }
+
+  /* Key numbers: 2 across on phones, 4 on desktop (3 when there are three). */
+  .numbers-block {
+    margin-top: var(--s-4);
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .number {
+    display: flex;
+    flex-direction: column-reverse; /* value on top, label under it */
+    justify-content: flex-end;
+    gap: var(--s-2);
+    min-width: 0;
+    padding: var(--s-4);
+    border-radius: var(--r-card);
+    background: var(--card);
+    overflow-wrap: anywhere;
+  }
+  .number dt {
+    font-size: var(--fs-support);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .number dd {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  /* An odd one out takes the full row on phones. */
+  @media (max-width: 47.99rem) {
+    .number:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 48rem) {
+    .numbers-block {
+      margin-top: var(--s-5);
+    }
+    .numbers {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s-4);
+    }
+    .numbers-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .number {
+      padding: 1.125rem;
+    }
+    .number dd {
+      font-size: 1.5rem;
+    }
+  }
+
+  .how-text > section + section {
+    margin-top: var(--s-6);
+  }
+  .bullets > li + li,
+  .steps > li + li {
+    margin-top: var(--s-1);
+  }
+
+  .results {
+    align-items: center;
+  }
+
+  /* Stack on the left, links on the right. */
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    margin-top: var(--s-6);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--fs-support);
+  }
+  @media (min-width: 40rem) {
+    .meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      column-gap: var(--s-5);
+    }
+    .links {
+      margin-left: auto;
+    }
+  }
+  .links > li {
+    display: flex;
+    align-items: center;
+  }
+  .links > li + li::before {
+    content: '·';
+    margin-inline: var(--s-3);
+    color: var(--muted);
+  }
+  .links .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-height: 2.75rem; /* 44px touch target */
+  }
+
+  /* Previous and next project. */
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--s-5);
+    margin-top: var(--s-6);
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-support);
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    color: var(--accent);
+  }
+  .more a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .meta + .more {
+    margin-top: var(--s-4);
+  }
+  .more-next {
+    margin-left: auto;
+    text-align: right;
+  }
+  .more :global(.icon) {
+    flex: none;
+  }
+</style>

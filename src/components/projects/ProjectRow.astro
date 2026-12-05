@@ -1,0 +1,101 @@
+---
+// One row of the list on /projects/: thumbnail, title and tagline, year, arrow.
+// The whole row is a link to the project page. A project marked `soon` has no
+// page yet, so its row is plain text with no arrow.
+import type { CollectionEntry } from 'astro:content';
+import Photo from '../Photo.astro';
+import Val from '../Val.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { data } = project;
+const Row = data.soon ? 'div' : 'a';
+---
+
+<Row class="prow" href={data.soon ? undefined : `/projects/${project.id}/`}>
+  <div class="prow-thumb" aria-hidden="true">
+    <Photo src={data.hero} ratio="3/2" label="photo" sizes="150px" widths={[150, 300, 450]} />
+  </div>
+  <div class="prow-body">
+    <h2 class="title">{data.title}</h2>
+    <p class="prow-tagline"><Val value={data.tagline} /></p>
+  </div>
+  <p class="prow-meta">
+    <span>{data.year}</span>
+    {!data.soon && <Icon name="arrow-right" size={18} />}
+  </p>
+</Row>
+
+<style>
+  .prow {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    column-gap: var(--s-4);
+    align-items: start;
+    padding-block: var(--s-4);
+  }
+  .prow-thumb {
+    grid-row: 1 / span 2;
+  }
+  .prow-body {
+    min-width: 0;
+  }
+  .title {
+    overflow-wrap: break-word;
+    transition: color var(--fade);
+  }
+  .prow-tagline {
+    margin-top: 0.125rem;
+    font-size: var(--fs-support);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  /* Phones: the year sits on its own line under the text. */
+  .prow-meta {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    margin-top: var(--s-1);
+    font-size: var(--fs-support);
+    color: var(--muted);
+  }
+  .prow-meta :global(.icon) {
+    flex: none;
+    color: var(--accent);
+    transition: transform var(--fade);
+  }
+  a.prow:hover .title {
+    color: var(--accent);
+  }
+  a.prow:hover .prow-meta :global(.icon) {
+    transform: translateX(2px);
+  }
+
+  @media (min-width: 40rem) {
+    .prow {
+      grid-template-columns: 9.125rem minmax(0, 1fr) auto;
+      column-gap: 1.25rem;
+      align-items: center;
+      padding-block: 1.25rem;
+    }
+    .prow-thumb {
+      grid-row: auto;
+    }
+    .prow-meta {
+      grid-column: auto;
+      gap: var(--s-5);
+      margin-top: 0;
+      padding-left: var(--s-4);
+      white-space: nowrap;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.prow:hover .prow-meta :global(.icon) {
+      transform: none;
+    }
+  }
+</style>
