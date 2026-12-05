@@ -1,0 +1,4 @@
+Inter (c) The Inter Project Authors, and Lora (c) The Lora Project Authors.
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+Files are the static latin subsets distributed by Fontsource (Lora 500, Inter 400 and 500).
+They are used only at build time, to draw the share card in src/pages/og.png.ts.

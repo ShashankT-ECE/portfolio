@@ -1,5 +1,7 @@
 ---
-// Head tags for search and sharing. Owned by the SEO task.
+// Head tags for search and sharing: title, description, canonical address,
+// link preview tags, icons, structured data (home only) and analytics (only
+// when a token is set in src/data/site.ts or the environment).
 import { site } from '../data/site';
 
 export interface SeoProps {
@@ -12,11 +14,94 @@ export interface SeoProps {
   noindex?: boolean;
 }
 type Props = SeoProps;
-const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const { title, description, ogType = 'website', noindex = false } = Astro.props;
+
+// Every address on the site ends with a slash.
+const rawPath = Astro.url.pathname;
+const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const isHome = path === '/';
+// The 404 page answers for addresses that do not exist, so it has no address of its own.
+const is404 = /^\/404(\.html)?\/$/.test(path);
+const canonical = is404 ? '' : new URL(path, site.url).href;
+
+// The share card is built by src/pages/og.png.ts.
+const image = new URL('/og.png', site.url).href;
+const imageAlt = `${site.name}. ${site.description}`;
+
+// "https://x.com/Name" -> "@Name". Empty when no X link is set.
+const xLink: string = site.links.x;
+const xHandle = xLink ? (new URL(xLink).pathname.split('/').filter(Boolean)[0] ?? '') : '';
+
+// Structured data for search engines, home page only. Facts come from src/data/site.ts.
+const sameAs = [site.links.github, site.links.linkedin, site.links.x, site.links.hashnode].filter(Boolean);
+const home = new URL('/', site.url).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: site.name,
+      url: home,
+    },
+    {
+      '@type': 'Person',
+      '@id': `${home}#person`,
+      name: site.name,
+      url: home,
+      email: `mailto:${site.email}`,
+      description: site.description,
+      sameAs,
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Chaitanya Bharathi Institute of Technology',
+        address: 'Hyderabad',
+      },
+      knowsAbout: ['FPGA', 'RTL design', 'Design verification'],
+    },
+  ],
+};
+// "<" is escaped so the data can never close the script tag early.
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+
+// Cloudflare Web Analytics. No token, no script.
+const envToken: string | undefined = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const analyticsToken = (site.analyticsToken || envToken || '').trim();
+const beaconData = `{"token": ${JSON.stringify(analyticsToken)}}`
+  .replace(/&/g, '&amp;')
+  .replace(/'/g, '&#39;')
+  .replace(/</g, '&lt;');
+const analytics = analyticsToken
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${beaconData}'></script>`
+  : '';
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+<meta name="author" content={site.name} />
+{canonical && <link rel="canonical" href={canonical} />}
 {noindex && <meta name="robots" content="noindex" />}
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={ogType} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+{xHandle && <meta name="twitter:creator" content={`@${xHandle}`} />}
+
+{isHome && <script type="application/ld+json" set:html={jsonLd} />}
+{analytics && <Fragment set:html={analytics} />}
