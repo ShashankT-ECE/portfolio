@@ -1,0 +1,118 @@
+---
+// Before and now photos next to personal records. Data: src/data/fitness.ts
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LifeNav from '../../components/LifeNav.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import Val from '../../components/Val.astro';
+import { fitness } from '../../data/fitness';
+import { findImage } from '../../lib/images';
+import { isEmpty } from '../../lib/todo';
+
+const { before, now } = fitness.transformation;
+const photos = [
+  { ...before, label: 'before', alt: 'Before', image: findImage('life/fitness-before') },
+  { ...now, label: 'now', alt: 'Now', image: findImage('life/fitness-now') },
+];
+---
+
+<BaseLayout
+  title="Fitness"
+  description="My before and now photos and my personal records in the gym."
+  active="life"
+>
+  <a class="back" href="/life/"><Icon name="arrow-left" size={16} /> Life</a>
+  <h1>Fitness</h1>
+  <LifeNav current="fitness" />
+
+  <div class="grid-2">
+    <section>
+      <h2 class="label">Transformation</h2>
+      <div class="pair">
+        {
+          photos.map((photo) => (
+            <figure>
+              <Photo
+                src={photo.image}
+                alt={photo.alt}
+                label={photo.label}
+                ratio="3/4"
+                sizes="(min-width: 40rem) 220px, 45vw"
+              />
+              <figcaption class="support">
+                {photo.year === null ? 'Year' : <Val value={photo.year} />}
+                {' · '}
+                <Val value={photo.weightKg} unit="kg" />
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="label">Personal records</h2>
+      <dl class="records">
+        {
+          fitness.records.map((record) => (
+            <div class="row">
+              <dt class="title">{record.lift}</dt>
+              <dd class="num pr">
+                <Val value={record.kg} unit="kg" />
+              </dd>
+            </div>
+          ))
+        }
+        <div class="row">
+          <dt class="title">Training since</dt>
+          <dd class="muted">{fitness.trainingSince === null ? 'year' : <Val value={fitness.trainingSince} />}</dd>
+        </div>
+      </dl>
+      {
+        !isEmpty(fitness.note) && (
+          <p class="support note">
+            <Val value={fitness.note} />
+          </p>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* 44px touch target for the back link. */
+  .back {
+    position: relative;
+  }
+  .back::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem 0;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  figcaption {
+    margin-top: var(--s-2);
+  }
+  /* In the captions the dash is the colour of the text, as in the design. */
+  figcaption :global(.dash) {
+    color: inherit;
+  }
+  .records > .row + .row {
+    border-top: 1px solid var(--line);
+  }
+  .records dd {
+    flex: none;
+  }
+  .pr {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .note {
+    margin-top: var(--s-3);
+    max-width: var(--measure);
+  }
+</style>

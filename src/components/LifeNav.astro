@@ -1,0 +1,46 @@
+---
+// The row of links under the title on each Life page.
+import { lifePages } from '../data/site';
+
+interface Props {
+  current: (typeof lifePages)[number]['key'];
+}
+const { current } = Astro.props;
+---
+
+<nav class="life-nav" aria-label="Life pages">
+  <ul>
+    {
+      lifePages.map((page) => (
+        <li>
+          <a href={page.href} aria-current={page.key === current ? 'page' : undefined}>{page.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .life-nav {
+    margin-bottom: var(--s-5);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem; /* 44px touch target */
+    font-size: var(--fs-support);
+    color: var(--muted);
+    transition: color var(--fade);
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  a[aria-current='page'] {
+    color: var(--accent);
+  }
+</style>
