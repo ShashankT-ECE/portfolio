@@ -12,6 +12,10 @@ interface Props {
   label?: string;
   /** Width over height, e.g. "16/9". Default "3/2". */
   ratio?: string;
+  /** true keeps the image's own shape instead of cropping to `ratio`. For
+      diagrams and charts, where the edges matter. `ratio` still shapes the
+      placeholder box. */
+  natural?: boolean;
   /** Candidate widths in px for srcset. */
   widths?: number[];
   /** sizes attribute. Default assumes a full-width photo in the content column. */
@@ -27,6 +31,7 @@ const {
   alt = '',
   label = 'photo',
   ratio = '3/2',
+  natural = false,
   widths = [320, 480, 640, 960, 1280],
   sizes = '(min-width: 64rem) 960px, 100vw',
   eager = false,
@@ -34,7 +39,8 @@ const {
   class: cls,
 } = Astro.props;
 
-const [rw, rh] = ratio.split('/').map(Number);
+let [rw, rh] = ratio.split('/').map(Number);
+if (src && natural) [rw, rh] = [src.width, src.height];
 const r = rw / (rh || 1);
 
 // Never upscale: cap at the source size, crop to the requested ratio.

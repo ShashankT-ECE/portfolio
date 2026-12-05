@@ -94,6 +94,7 @@ const description = isTodo(p.tagline) || isEmpty(p.tagline) ? `${p.title}, a pro
             alt={p.architectureAlt}
             label={p.architectureLabel}
             ratio="2/1"
+            natural
             sizes="(min-width: 40rem) 460px, 100vw"
           />
         </section>
@@ -111,6 +112,7 @@ const description = isTodo(p.tagline) || isEmpty(p.tagline) ? `${p.title}, a pro
             alt={p.resultsAlt}
             label={p.resultsLabel}
             ratio="5/2"
+            natural
             sizes="(min-width: 40rem) 460px, 100vw"
           />
           {!isEmpty(p.resultsText) && <p class="muted"><Val value={p.resultsText} /></p>}
