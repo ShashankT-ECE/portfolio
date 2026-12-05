@@ -7,6 +7,7 @@ tagline: "TODO: one line on what it does and how fast."
 summary: "TODO: one sentence that tells a stranger what this is and why it matters."
 year: soon
 soon: true
+# Filter chips this project appears under. Confirm or edit.
 tags: [FPGA]
 order: 4
 ---

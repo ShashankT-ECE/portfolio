@@ -56,8 +56,8 @@ const isHome = Astro.url.pathname === '/';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: min(2.75rem, 17vw);
+    height: min(2.75rem, 17vw);
     border-radius: 50%;
     color: var(--muted);
     transition:

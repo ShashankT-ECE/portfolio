@@ -57,17 +57,8 @@ const cards = lifePages.map((page) => ({ ...page, image: findImage(`life/${page.
   }
   .title :global(.icon) {
     color: var(--accent);
-    transition: transform var(--fade);
-  }
-  .card:hover .title :global(.icon) {
-    transform: translateX(2px);
   }
   .support {
     margin-top: var(--s-1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card:hover .title :global(.icon) {
-      transform: none;
-    }
   }
 </style>

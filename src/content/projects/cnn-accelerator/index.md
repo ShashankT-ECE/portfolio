@@ -4,6 +4,7 @@ shortTitle: CNN accelerator, Kria KV260
 tagline: Neural network inference in FPGA fabric. ROCS 2026 paper.
 summary: "TODO: one sentence that tells a stranger what this is and why it matters."
 year: 2026
+# Filter chips this project appears under. Confirm or edit.
 tags: [FPGA]
 order: 1
 featured: true

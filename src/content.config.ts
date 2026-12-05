@@ -75,8 +75,8 @@ const work = defineCollection({
       line: z.array(z.string()).default([]),
       /** Shown as written, e.g. "Jun to Sep 2026". */
       period: z.string(),
-      /** YYYY-MM, used only for sorting. Newest first. */
-      start: z.string(),
+      /** "YYYY-MM", or "YYYY" when the month is not known. Used only to sort, newest first. */
+      start: z.string().regex(/^\d{4}(-\d{2})?$/),
       logo: image().optional(),
       photo: image().optional(),
       photoAlt: z.string().default(''),
@@ -94,11 +94,10 @@ const achievements = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      /** Parts joined with a middle dot under the title. null shows "result" with a dash. */
+      /** Short parts joined with a middle dot under the title. */
       line: z.array(z.string()).default([]),
-      /** Result or position. null shows a dash. Leave out when it does not apply. */
+      /** Result or position. null shows "result" with a dash. Leave out when it does not apply. */
       result: z.string().nullable().optional(),
-      year: z.number(),
       order: z.number().default(100),
       photo: image().optional(),
       photoAlt: z.string().default(''),

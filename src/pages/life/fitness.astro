@@ -18,7 +18,7 @@ const photos = [
 
 <BaseLayout
   title="Fitness"
-  description="My before and now photos and my personal records in the gym."
+  description="My training: where I started, where I am now, and my personal records."
   active="life"
 >
   <a class="back" href="/life/"><Icon name="arrow-left" size={16} /> Life</a>
@@ -40,7 +40,7 @@ const photos = [
                 sizes="(min-width: 40rem) 220px, 45vw"
               />
               <figcaption class="support">
-                {photo.year === null ? 'Year' : <Val value={photo.year} />}
+                <Val value={photo.year} />
                 {' · '}
                 <Val value={photo.weightKg} unit="kg" />
               </figcaption>
@@ -65,7 +65,7 @@ const photos = [
         }
         <div class="row">
           <dt class="title">Training since</dt>
-          <dd class="muted">{fitness.trainingSince === null ? 'year' : <Val value={fitness.trainingSince} />}</dd>
+          <dd class="muted"><Val value={fitness.trainingSince} /></dd>
         </div>
       </dl>
       {
@@ -80,7 +80,6 @@ const photos = [
 </BaseLayout>
 
 <style>
-  /* 44px touch target for the back link. */
   .pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -105,6 +104,6 @@ const photos = [
   }
   .note {
     margin-top: var(--s-3);
-    max-width: var(--measure);
+    max-width: var(--measure-sm);
   }
 </style>

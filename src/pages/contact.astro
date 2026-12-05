@@ -44,8 +44,7 @@ const video: string = site.videoResumeUrl;
                 {p.name}
               </span>{' '}
               <span class="row-meta">
-                {p.handle}
-                <Icon name="arrow-up-right" size={16} />
+                {p.handle ? p.handle : <Icon name="arrow-up-right" size={16} />}
               </span>
             </a>
           </li>

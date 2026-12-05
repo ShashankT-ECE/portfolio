@@ -66,13 +66,9 @@ const Row = data.soon ? 'div' : 'a';
   .prow-meta :global(.icon) {
     flex: none;
     color: var(--accent);
-    transition: transform var(--fade);
   }
   a.prow:hover .title {
     color: var(--accent);
-  }
-  a.prow:hover .prow-meta :global(.icon) {
-    transform: translateX(2px);
   }
 
   @media (min-width: 40rem) {

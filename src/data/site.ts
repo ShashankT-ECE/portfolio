@@ -11,6 +11,11 @@ export const site = {
   description:
     'Final-year ECE student at CBIT Hyderabad working on FPGAs, RTL design and verification.',
 
+  // For search engines only (structured data on the home page). Not shown on
+  // the site. Use the college's full official name here if you prefer.
+  college: 'CBIT Hyderabad',
+  knowsAbout: ['FPGAs', 'RTL design', 'Design verification'],
+
   // Shown under the name on the home page.
   about:
     "Final-year ECE at CBIT Hyderabad. I work on FPGAs, RTL design and verification, and I'm learning to make hardware fast enough for trading systems. Outside the lab I ride, lift, travel and volunteer.",
@@ -48,8 +53,6 @@ export const site = {
   // Can also be set with the PUBLIC_CF_ANALYTICS_TOKEN environment variable.
   analyticsToken: '',
 } as const;
-
-export type Site = typeof site;
 
 // Top bar order is fixed by the design.
 export const nav = [

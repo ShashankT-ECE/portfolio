@@ -3,6 +3,7 @@ title: RTL2GDS agent
 tagline: An AI copilot that takes RTL through to layout.
 summary: "TODO: one sentence that tells a stranger what this is and why it matters."
 year: 2026
+# Filter chips this project appears under. Confirm or edit.
 tags: [VLSI, AI tooling]
 order: 2
 featured: true

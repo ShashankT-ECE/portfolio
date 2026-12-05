@@ -8,7 +8,7 @@ My portfolio. A static site built with [Astro](https://astro.build).
 | --- | --- |
 | Build command | `npm run build` |
 | Output directory | `dist` |
-| Node version | 22.23.4 or newer (`NODE_VERSION=22`) |
+| Node version | 22.23.4 or newer (`.nvmrc` says 22; set `NODE_VERSION=22` if the host needs it) |
 | Environment variables | none required. Optional: `PUBLIC_CF_ANALYTICS_TOKEN` for Cloudflare Web Analytics |
 
 ## Local use
@@ -26,7 +26,7 @@ npm run build
 ```
 
 Other commands: `npm run preview` (serve `dist/`), `npm run check` (type-check), `npm run todos` (list
-content that is still a placeholder).
+everything that is still a placeholder).
 
 ## Editing content
 

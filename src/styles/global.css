@@ -57,7 +57,8 @@
   /* space and shape */
   --wrap: 60rem; /* 960px content column */
   --gutter: 1.25rem;
-  --measure: 38rem; /* about 70 characters of body text */
+  --measure: 38rem; /* about 70 characters of 17px body text */
+  --measure-sm: 34rem; /* the same line length for 15.5px text */
   --r-card: 12px;
   --r-ctl: 8px;
   --s-1: 0.25rem;
@@ -119,6 +120,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scrollbar-gutter: stable;
+  /* Keeps a focused or targeted element clear of the floating dock. */
+  scroll-padding-bottom: 6rem;
 }
 body {
   margin: 0;
@@ -190,9 +193,6 @@ main {
     padding-top: var(--s-7);
   }
 }
-.stack > * + * {
-  margin-top: var(--s-4);
-}
 .section {
   margin-top: var(--s-7);
 }
@@ -226,7 +226,6 @@ main {
 /* ==========================================================================
    Type
    ========================================================================== */
-.h1,
 h1 {
   font-family: var(--font-head);
   font-weight: 500;
@@ -239,10 +238,6 @@ h1 {
   color: var(--muted);
   max-width: var(--measure);
   margin-top: var(--s-3);
-}
-.prose {
-  color: var(--muted);
-  max-width: var(--measure);
 }
 .muted {
   color: var(--muted);
@@ -342,9 +337,10 @@ h1 {
   justify-content: space-between;
   gap: var(--s-4);
   padding-block: var(--s-4);
-  transition:
-    color var(--fade),
-    transform var(--fade);
+}
+.row .title,
+.row > span:first-child {
+  transition: color var(--fade);
 }
 .row-meta {
   flex: none;
@@ -368,15 +364,6 @@ a.row:hover .title,
 a.row:hover > span:first-child {
   color: var(--accent);
 }
-a.row .row-meta .icon,
-a.row > .icon {
-  transition: transform var(--fade);
-}
-a.row:hover .row-meta .icon,
-a.row:hover > .icon {
-  transform: translateX(2px);
-}
-
 /* Small outlined chips: stack, tools, coursework. */
 .tags {
   display: flex;
@@ -440,8 +427,7 @@ a.row:hover > .icon {
 .lift {
   transition: transform var(--fade);
 }
-a.lift:hover,
-.lift:has(a:hover) {
+a.lift:hover {
   transform: translateY(var(--lift));
 }
 
@@ -500,8 +486,9 @@ a.lift:hover,
 @view-transition {
   navigation: auto;
 }
-::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
   animation-duration: 180ms;
   animation-timing-function: ease;
 }
@@ -517,10 +504,7 @@ a.lift:hover,
     scroll-behavior: auto !important;
   }
   .btn:hover,
-  a.lift:hover,
-  .lift:has(a:hover),
-  a.row:hover .icon,
-  a.row:hover > .icon {
+  a.lift:hover {
     transform: none;
   }
 }

@@ -85,11 +85,18 @@ async function fromGraphql(): Promise<Post[]> {
 function decodeXml(text: string): string {
   return text
     .replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/, '$1')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&apos;/g, "'")
     .replace(/&amp;/g, '&');
+}
+
+/** Feed summaries can carry markup; the site shows plain text only. */
+function stripTags(text: string): string {
+  return text.replace(/<[^>]+>/g, ' ');
 }
 
 function tag(xml: string, name: string): string {
@@ -105,7 +112,7 @@ export function parseRss(xml: string): Post[] {
       const date = new Date(tag(item, 'pubDate'));
       return {
         title: tag(item, 'title'),
-        brief: tag(item, 'description'),
+        brief: stripTags(tag(item, 'description')),
         url: tag(item, 'link'),
         publishedAt: Number.isNaN(date.getTime()) ? '' : date.toISOString(),
       };
@@ -143,8 +150,13 @@ async function load(): Promise<Post[]> {
   ] as const) {
     try {
       const posts = await get();
-      const cache: Cache = { fetchedAt: new Date().toISOString(), source, posts };
-      await writeFile(CACHE_PATH, JSON.stringify(cache, null, 2) + '\n').catch(() => {});
+      // Rewrite the cache only when the list changed, so a rebuild with no new
+      // posts leaves the file (and git) untouched.
+      const previous = await readCache();
+      if (JSON.stringify(previous.posts) !== JSON.stringify(posts)) {
+        const cache: Cache = { fetchedAt: new Date().toISOString(), source, posts };
+        await writeFile(CACHE_PATH, JSON.stringify(cache, null, 2) + '\n').catch(() => {});
+      }
       console.log(`[hashnode] ${posts.length} post(s) from ${source}`);
       return posts;
     } catch (err) {
@@ -167,8 +179,9 @@ export function getPosts(): Promise<Post[]> {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/** "5 Dec 2026". Three-letter months, to match the dates on the rest of the site. */
+/** "5 Dec 2026". Three-letter months, to match the dates on the rest of the
+    site. The day is taken in Indian time (UTC+5:30), where the posts are written. */
 export function formatPostDate(iso: string): string {
-  const d = new Date(iso);
+  const d = new Date(Date.parse(iso) + 5.5 * 60 * 60 * 1000);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }

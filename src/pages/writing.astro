@@ -13,7 +13,7 @@ const profile = site.links.hashnode;
 <BaseLayout
   active="writing"
   title="Writing"
-  description={`Links to ${site.name}'s posts on Hashnode about FPGAs, verification and PCB design.`}
+  description={`Where ${site.name} writes: posts published on Hashnode.`}
 >
   <h1>Writing</h1>
   <p class="lede">{site.writingIntro}</p>
@@ -79,6 +79,7 @@ const profile = site.links.hashnode;
   }
   .post .title {
     grid-area: title;
+    max-width: 40rem; /* about 75 characters at 18px */
     overflow-wrap: anywhere;
     transition: color var(--fade);
   }
@@ -92,7 +93,7 @@ const profile = site.links.hashnode;
   .post-brief {
     grid-area: brief;
     margin-top: var(--s-2);
-    max-width: var(--measure);
+    max-width: var(--measure-sm);
     font-size: var(--fs-support);
     line-height: 1.5;
     color: var(--muted);

@@ -13,7 +13,7 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
 <BaseLayout
   active="achievements"
   title="Achievements"
-  description="Hackathons and paper presentations I took part in, each with a photo."
+  description="Hackathons, competitions and paper presentations I have taken part in."
 >
   <h1>Achievements</h1>
 
@@ -55,7 +55,7 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
               )}
               {data.link && data.link.href && (
                 <p class="support">
-                  <a class="link more" href={data.link.href} rel={external ? 'noopener' : undefined}>
+                  <a class="more" href={data.link.href} rel={external ? 'noopener' : undefined}>
                     {data.link.label} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={16} />
                   </a>
                 </p>
@@ -81,6 +81,15 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
   /* A one-line text link: widen the hit area to 44px without moving the text. */
   .more {
     position: relative;
+    transition: color var(--fade);
+  }
+  .more:hover {
+    color: var(--ink);
+  }
+  .more :global(.icon) {
+    display: inline-block;
+    vertical-align: -0.12em;
+    color: var(--accent);
   }
   .more::after {
     content: '';

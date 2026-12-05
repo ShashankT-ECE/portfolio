@@ -89,12 +89,14 @@ const [latest] = await getPosts();
         lifePages.map((page) => (
           <li>
             <a class="tile lift" href={page.href}>
-              <Photo
-                src={findImage(`life/${page.key}`)}
-                ratio="7/3"
-                label="photo"
-                sizes="(min-width: 40rem) 300px, 100vw"
-              />
+              <span class="tile-photo" aria-hidden={findImage(`life/${page.key}`) ? undefined : 'true'}>
+                <Photo
+                  src={findImage(`life/${page.key}`)}
+                  ratio="7/3"
+                  label="photo"
+                  sizes="(min-width: 40rem) 300px, 100vw"
+                />
+              </span>
               <span class="title tile-title">{page.label}</span>
               <span class="support tile-line">{page.line}</span>
             </a>
@@ -190,19 +192,11 @@ const [latest] = await getPosts();
     gap: 0.35rem;
     min-height: 2.75rem; /* 44px touch target */
   }
-  .more :global(.icon) {
-    transition: transform var(--fade);
-  }
-  .more:hover :global(.icon) {
-    transform: translateX(2px);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .more:hover :global(.icon) {
-      transform: none;
-    }
-  }
 
   /* Beyond engineering tiles. */
+  .tile-photo {
+    display: block;
+  }
   .tile {
     display: block;
   }

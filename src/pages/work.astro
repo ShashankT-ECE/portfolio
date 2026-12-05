@@ -11,7 +11,7 @@ import Val from '../components/Val.astro';
 const roles = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
 
 const companies = new Intl.ListFormat('en', { type: 'conjunction' }).format(roles.map((r) => r.data.company));
-const description = roles.length > 0 ? `Work experience at ${companies}, newest first.` : 'Work experience, newest first.';
+const description = roles.length > 0 ? `My work experience at ${companies}.` : 'My work experience.';
 ---
 
 <BaseLayout active="work" title="Work" description={description}>
@@ -29,7 +29,7 @@ const description = roles.length > 0 ? `Work experience at ${companies}, newest 
                     <Photo src={data.logo} label="logo" ratio="1/1" sizes="64px" widths={[64, 128, 192]} />
                   </span>
                   <span class="who">
-                    <span class="title">{data.company}</span>{' '}
+                    <h2 class="title">{data.company}</h2>{' '}
                     {data.line.length > 0 && (
                       <span class="support">
                         {data.line.map((part, i) => (
@@ -54,7 +54,7 @@ const description = roles.length > 0 ? `Work experience at ${companies}, newest 
                     <div class="did">
                       {data.points.length > 0 && (
                         <>
-                          <h2 class="label">What I did</h2>
+                          <h3 class="label">What I did</h3>
                           <ul class="bullets">
                             {data.points.map((point) => (
                               <li>
@@ -155,7 +155,6 @@ const description = roles.length > 0 ? `Work experience at ${companies}, newest 
   .head :global(.chev) {
     grid-area: chev;
     color: var(--accent);
-    transition: transform var(--fade);
   }
   details[open] .head :global(.chev) {
     transform: rotate(90deg);

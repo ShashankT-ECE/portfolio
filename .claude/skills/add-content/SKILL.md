@@ -41,13 +41,16 @@ Then list every placeholder you left in your reply so he can fill them.
 2. **Pick the slug**: lowercase, hyphens, short, stable (`cnn-accelerator`, `tessolve`, `hampi-2026`).
    For projects the slug is the public URL, so do not rename an existing one.
 
-3. **Copy the closest existing entry** of the same type and edit it. Keep the field order and the
-   comments. Do not add fields that are not in `src/content.config.ts`.
+3. **Copy the closest existing entry** of the same type and edit it, or start from the starters at
+   the end of this file. Go through every field: a copy still carries the old entry's `order`,
+   `featured`, `tags`, `stack`, number labels and links. Keep the field order. Do not add fields that
+   are not in `src/content.config.ts`. Only front matter is used; text below it is ignored.
 
 4. **Place the photos** in the entry's folder (or `src/assets/` for profile, life tiles, fitness and
    bike photos, using the file names in CLAUDE.md). Rename to lowercase with hyphens. Reference them as
-   `./name.jpg`. Do not resize or convert; the build does that. Look at each photo and write alt text
-   that describes what is visible. Match each photo to its slot:
+   `./name.jpg`. Do not resize; the build does that. Convert HEIC to JPG first. Reference only files
+   that exist: a missing file fails the build, an omitted field shows the placeholder box. Look at each
+   photo and write alt text that describes what is visible. Match each photo to its slot:
    - project: `hero` (the board or the thing itself), `architecture` (block diagram), `resultsImage`
      (chart, waveform or screenshot), `gallery` (everything else, each with a one-word `label`)
    - work: `logo`, `photo`
@@ -78,12 +81,13 @@ Then list every placeholder you left in your reply so he can fill them.
    npm run check
    ```
 
-   A schema error names the file and field; fix the front matter, do not loosen the schema. Then open
+   A schema error names the file and field; fix the front matter, do not loosen the schema. "Dead
+   internal link" means a `link.href` or `project` points at a project folder that does not exist. Then open
    the page in `npm run dev` or take a screenshot at 375px and 1280px, light and dark, and confirm the
    photos are cropped sensibly and no text overflows.
 
 8. **Report**: the files you added or changed, the page URL, and the list of placeholders still open
-   (`npm run todos` prints them). Commit only if he asked you to.
+   (`npm run todos` prints them, including photos, numbers and links). Commit only if he asked you to.
 
 ## Front matter starters
 
@@ -143,7 +147,6 @@ Achievement:
 title: Event name 2026
 line: [Track or category, what I built]
 result: null
-year: 2026
 order: 3
 photo: ./prize.jpg
 photoAlt: "What the photo shows"
