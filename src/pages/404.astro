@@ -1,0 +1,20 @@
+---
+// Shown for any address that does not exist (served as /404.html).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noindex>
+  <h1>Page not found</h1>
+  <p class="lede">That page doesn't exist, or it moved.</p>
+  <div class="btn-row actions">
+    <Button href="/" variant="primary">Go home</Button>
+    <Button href="/projects/">See projects</Button>
+  </div>
+</BaseLayout>
+
+<style>
+  .actions {
+    margin-top: var(--s-5);
+  }
+</style>
