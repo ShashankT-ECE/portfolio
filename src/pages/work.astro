@@ -1,0 +1,208 @@
+---
+// Work: a list of roles. Each role is a native <details>; the shared name
+// makes them an exclusive accordion, so the page needs no script.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Tags from '../components/Tags.astro';
+import Val from '../components/Val.astro';
+
+const roles = (await getCollection('work')).sort((a, b) => b.data.start.localeCompare(a.data.start));
+
+const companies = new Intl.ListFormat('en', { type: 'conjunction' }).format(roles.map((r) => r.data.company));
+const description = roles.length > 0 ? `Work experience at ${companies}, newest first.` : 'Work experience, newest first.';
+---
+
+<BaseLayout active="work" title="Work" description={description}>
+  <h1>Work experience</h1>
+
+  {
+    roles.length > 0 && (
+      <ul class="roles">
+        {roles.map(({ id, data }) => (
+          <li>
+            <details name="roles">
+              <summary>
+                <span class="head">
+                  <span class="logo" aria-hidden="true">
+                    <Photo src={data.logo} label="logo" ratio="1/1" sizes="64px" widths={[64, 128, 192]} />
+                  </span>
+                  <span class="who">
+                    <span class="title">{data.company}</span>{' '}
+                    {data.line.length > 0 && (
+                      <span class="support">
+                        {data.line.map((part, i) => (
+                          <>
+                            {i > 0 && ' · '}
+                            <Val value={part} />
+                          </>
+                        ))}
+                      </span>
+                    )}
+                  </span>{' '}
+                  <span class="period">{data.period}</span>
+                  <Icon name="arrow-right" size={18} class="chev" />
+                </span>
+              </summary>
+
+              <div class="detail" id={id}>
+                {data.nda ? (
+                  <p class="muted">This work is under NDA, so I keep it to one line.</p>
+                ) : (
+                  <div class="cols">
+                    <div class="did">
+                      {data.points.length > 0 && (
+                        <>
+                          <h2 class="label">What I did</h2>
+                          <ul class="bullets">
+                            {data.points.map((point) => (
+                              <li>
+                                <Val value={point} />
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      <Tags items={data.tags} label="Tools" />
+                    </div>
+                    <Photo
+                      src={data.photo}
+                      alt={data.photoAlt}
+                      label={data.photoLabel}
+                      ratio="16/9"
+                      sizes="(min-width: 40rem) 400px, 100vw"
+                    />
+                  </div>
+                )}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .roles {
+    --logo: 62px;
+    --head-gap: 0.75rem;
+    margin-top: var(--s-4);
+  }
+  .roles > li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The clickable row. The grid sits on an inner span because a summary that
+     is itself a grid or flex box is unreliable in older Safari. */
+  summary {
+    display: block;
+    list-style: none;
+    /* Room on both sides so the focus ring clears the logo and the arrow, and
+       an inset ring so it does not run into the open content below. */
+    margin-inline: -0.5rem;
+    padding: 1.25rem 0.5rem;
+    border-radius: var(--r-ctl);
+    cursor: pointer;
+  }
+  summary:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--r-ctl);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::marker {
+    content: '';
+  }
+  .head {
+    display: grid;
+    grid-template-columns: var(--logo) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'logo who chev'
+      'logo period chev';
+    column-gap: var(--head-gap);
+    align-items: center;
+  }
+  .logo {
+    grid-area: logo;
+    display: block;
+    width: var(--logo);
+  }
+  .who {
+    grid-area: who;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .who .title {
+    transition: color var(--fade);
+  }
+  summary:hover .title {
+    color: var(--accent);
+  }
+  .who .support {
+    line-height: 1.45;
+    margin-top: 0.15rem;
+  }
+  .period {
+    grid-area: period;
+    font-size: var(--fs-support);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .head :global(.chev) {
+    grid-area: chev;
+    color: var(--accent);
+    transition: transform var(--fade);
+  }
+  details[open] .head :global(.chev) {
+    transform: rotate(90deg);
+  }
+
+  /* Open content. The id for /work/#<id> links sits here, inside the details:
+     the browser opens a closed <details> when the fragment targets something
+     inside it. */
+  .detail {
+    padding-block: 0.375rem var(--s-5);
+    /* Keeps the row above (taller on phones) in view after the jump. */
+    scroll-margin-top: 9.5rem;
+  }
+  .detail > .muted {
+    max-width: var(--measure);
+  }
+  .cols {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .did > :global(.tags) {
+    margin-top: var(--s-4);
+  }
+  .did > :global(.tags:first-child) {
+    margin-top: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .roles {
+      --head-gap: 1.25rem;
+    }
+    .head {
+      grid-template-columns: var(--logo) minmax(0, 1fr) auto auto;
+      grid-template-areas: 'logo who period chev';
+    }
+    .period {
+      font-size: var(--fs-body);
+      white-space: nowrap;
+    }
+    .detail {
+      scroll-margin-top: 7rem;
+      padding-left: calc(var(--logo) + var(--head-gap));
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr) min(25rem, 48%);
+      gap: var(--s-6);
+      align-items: start;
+    }
+  }
+</style>

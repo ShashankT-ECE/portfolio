@@ -1,0 +1,168 @@
+---
+// Academics: a timeline with scores and years only. No documents.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Tags from '../components/Tags.astro';
+import Val from '../components/Val.astro';
+import { academics, publications } from '../data/academics';
+
+const pubs = publications.map((pub) => {
+  const external = Boolean(pub.url);
+  const href = pub.url || (pub.project ? `/projects/${pub.project}/` : '');
+  return { ...pub, href, external };
+});
+---
+
+<BaseLayout
+  active="academics"
+  title="Academics"
+  description="My degree and school scores, with coursework and publications."
+>
+  <h1>Academics</h1>
+
+  {
+    academics.length > 0 && (
+      <ol class="timeline">
+        {academics.map((entry) => (
+          <li class="entry">
+            <div class="what">
+              <h2 class="title">{entry.title}</h2>
+              {entry.meta.length > 0 && (
+                <p class="support">
+                  {entry.meta.map((part, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <Val value={part} />
+                    </>
+                  ))}
+                </p>
+              )}
+            </div>
+            <p class="score">
+              <Val value={entry.score} unit={entry.unit} />
+            </p>
+            <Tags items={entry.tags} label="Coursework" class="courses" />
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    pubs.length > 0 && (
+      <section class="section">
+        <h2 class="label">{pubs.length === 1 ? 'Publication' : 'Publications'}</h2>
+        <ul class="rows">
+          {pubs.map((pub) => (
+            <li>
+              {pub.href ? (
+                <a class="row" href={pub.href} rel={pub.external ? 'noopener' : undefined}>
+                  <span class="title">
+                    <Val value={pub.title} />
+                  </span>
+                  <span class="row-meta">
+                    {pub.venue}
+                    <Icon name={pub.external ? 'arrow-up-right' : 'arrow-right'} size={16} />
+                  </span>
+                </a>
+              ) : (
+                <div class="row">
+                  <span class="title">
+                    <Val value={pub.title} />
+                  </span>
+                  {pub.venue && <span class="row-meta">{pub.venue}</span>}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* A vertical line with one round dot per entry. */
+  .timeline {
+    --dot: 15px;
+    --indent: 2rem;
+    position: relative;
+    margin-top: var(--s-6);
+    padding-block: 0.25rem 0.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((var(--dot) - 1px) / 2);
+    width: 1px;
+    background: var(--line);
+  }
+  .entry {
+    position: relative;
+    padding-left: var(--indent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-2);
+  }
+  .entry + .entry {
+    margin-top: 2.5rem;
+  }
+  /* The dot sits on the first line of the title (18px text, 1.35 line). */
+  .entry::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc((var(--fs-row) * 1.35 - var(--dot)) / 2);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .what .support {
+    margin-top: 0.15rem;
+  }
+  .score {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--accent);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  .score :global(.unit) {
+    font-family: var(--font-text);
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  /* A score that is still a written TODO reads as text, not as a number. */
+  .score :global(.todo) {
+    font-family: var(--font-text);
+    font-size: var(--fs-support);
+    color: var(--muted);
+    white-space: normal;
+  }
+  .entry :global(.courses) {
+    margin-top: var(--s-2);
+  }
+
+  @media (min-width: 34rem) {
+    .timeline {
+      --indent: 2.5rem;
+    }
+    .entry {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--s-5);
+      row-gap: 0;
+    }
+    .score {
+      align-self: center;
+      text-align: right;
+    }
+    .entry :global(.courses) {
+      grid-column: 1 / -1;
+      margin-top: var(--s-4);
+    }
+  }
+</style>

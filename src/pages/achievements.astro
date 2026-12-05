@@ -1,0 +1,90 @@
+---
+// Achievements: a grid of cards, each with a photo as proof.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Val from '../components/Val.astro';
+import { isEmpty } from '../lib/todo';
+
+const items = (await getCollection('achievements')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  active="achievements"
+  title="Achievements"
+  description="Hackathons and paper presentations I took part in, each with a photo."
+>
+  <h1>Achievements</h1>
+
+  {
+    items.length > 0 && (
+      <ul class="grid-2 cards">
+        {items.map(({ data }, index) => {
+          // result: undefined means it does not apply; null means not known yet.
+          const hasResult = data.result !== undefined;
+          const hasLine = data.line.length > 0 || hasResult;
+          const external = data.link ? /^https?:\/\//.test(data.link.href) : false;
+          return (
+            <li class="card">
+              <Photo
+                src={data.photo}
+                alt={data.photoAlt}
+                label={data.photoLabel}
+                ratio="16/9"
+                sizes="(min-width: 40rem) 460px, 100vw"
+                eager={index === 0}
+              />
+              <h2 class="title">{data.title}</h2>
+              {hasLine && (
+                <p class="support">
+                  {data.line.map((part, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <Val value={part} />
+                    </>
+                  ))}
+                  {hasResult && (
+                    <>
+                      {data.line.length > 0 && ' · '}
+                      {isEmpty(data.result) && 'result '}
+                      <Val value={data.result} />
+                    </>
+                  )}
+                </p>
+              )}
+              {data.link && data.link.href && (
+                <p class="support">
+                  <a class="link more" href={data.link.href} rel={external ? 'noopener' : undefined}>
+                    {data.link.label} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={16} />
+                  </a>
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .cards {
+    margin-top: var(--s-6);
+  }
+  .card .title {
+    margin-top: var(--s-4);
+  }
+  .card .support {
+    margin-top: 0.2rem;
+  }
+  /* A one-line text link: widen the hit area to 44px without moving the text. */
+  .more {
+    position: relative;
+  }
+  .more::after {
+    content: '';
+    position: absolute;
+    inset: -0.8rem 0;
+  }
+</style>
