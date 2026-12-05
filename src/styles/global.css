@@ -368,10 +368,12 @@ a.row:hover .title,
 a.row:hover > span:first-child {
   color: var(--accent);
 }
-a.row .icon {
+a.row .row-meta .icon,
+a.row > .icon {
   transition: transform var(--fade);
 }
-a.row:hover .icon {
+a.row:hover .row-meta .icon,
+a.row:hover > .icon {
   transform: translateX(2px);
 }
 
@@ -510,7 +512,8 @@ a.lift:hover,
   .btn:hover,
   a.lift:hover,
   .lift:has(a:hover),
-  a.row:hover .icon {
+  a.row:hover .icon,
+  a.row:hover > .icon {
     transform: none;
   }
 }
