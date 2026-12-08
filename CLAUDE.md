@@ -166,7 +166,7 @@ hyphens. Put the entry's photos in the same folder and refer to them as `./photo
      - { image: ./trail.jpg, alt: "What the photo shows" }
    ```
 
-3. Each place is one row on `/life/travel-and-riding/`, top to bottom in `order`. The placeholder
+3. Each place is one row on `/life/travel/`, newest year first (`order` breaks ties, higher first). The placeholder
    tiles disappear as soon as one place exists.
 4. A camera's burned-in date stamp that shows the wrong date is cropped off, never repainted. A
    correct one can stay unless Shashank asks for it to go.
@@ -183,7 +183,8 @@ Edit `src/data/fitness.ts`.
 
 ### The bike
 
-Edit `src/data/bike.ts`: `model`, `mods` (list), `kmRidden` (number). Photo: `src/assets/life/bike.jpg`.
+Edit `src/data/bike.ts`: `model`, `mods` (list; empty on purpose, he does not want mods shown),
+`kmRidden` (number). Photo: `src/assets/life/bike.jpg` (portrait; blur the number plate first).
 
 ### Academics
 
@@ -199,7 +200,7 @@ while it is empty the row links to the project page named in `project`.
 | Resume | Put the PDF at `public/resume.pdf`. The "Download resume" buttons appear on their own. |
 | Video resume | Set `videoResumeUrl` in `src/data/site.ts`. Empty hides the button. |
 | Profile photo | `src/assets/profile.jpg` (square crop works best) |
-| Home and Life tiles | `src/assets/life/volunteering.jpg`, `fitness.jpg`, `travel-and-riding.jpg` |
+| Home and Life tiles | `src/assets/life/volunteering.jpg`, `fitness.jpg`, `travel.jpg` |
 | About text, links, email | `src/data/site.ts` |
 | Where the email links go | `src/lib/email.ts` (opens a new Gmail message in a new tab) |
 | Company logos on Work | `logo.png` in the role's folder. Use a square file; pad a wide wordmark to a square first, or it is cropped. |
