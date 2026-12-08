@@ -1,5 +1,5 @@
 ---
-// The bike on top, then a grid of places.
+// The bike on top, then places: one column per trip, its photos top to bottom.
 // Data: src/data/bike.ts and src/content/places/.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -58,16 +58,29 @@ const placeSizes = '(min-width: 56rem) 220px, (min-width: 40rem) 45vw, 45vw';
     {
       places.length > 0 ? (
         <ul class="grid-4 places">
-          {places.map(({ data }) => (
-            <li>
-              <figure>
-                <Photo src={data.photo} alt={data.photoAlt} ratio="3/2" sizes={placeSizes} />
-                <figcaption class="support">
+          {places.map(({ data }) => {
+            // A trip lists its photos top to bottom in their own shape; a
+            // place with a single photo (or none yet) shows one 3:2 tile.
+            const shots = data.photos.length > 0 ? data.photos : null;
+            return (
+              <li class="trip">
+                <h3 class="support trip-name">
                   <span class="name">{data.name}</span> · {data.year}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
+                </h3>
+                {shots ? (
+                  <ul class="shots">
+                    {shots.map((shot) => (
+                      <li>
+                        <Photo src={shot.image} alt={shot.alt} natural sizes={placeSizes} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Photo src={data.photo} alt={data.photoAlt} ratio="3/2" sizes={placeSizes} />
+                )}
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <>
@@ -115,6 +128,14 @@ const placeSizes = '(min-width: 56rem) 220px, (min-width: 40rem) 45vw, 45vw';
   }
   .name {
     color: var(--ink);
+  }
+  .trip-name {
+    margin-bottom: var(--s-2);
+    font-weight: 400;
+  }
+  .shots {
+    display: grid;
+    gap: var(--s-3);
   }
   @media (max-width: 39.99rem) {
     .places {
