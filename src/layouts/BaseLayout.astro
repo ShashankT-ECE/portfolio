@@ -42,7 +42,7 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
         function sync() {
           var isDark = d.dataset.theme === 'dark';
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.content = isDark ? '#1b1a18' : '#faf7f2';
+          if (meta) meta.content = isDark ? '#202124' : '#faf7f2';
           var buttons = document.querySelectorAll('[data-theme-toggle]');
           for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(isDark));
         }
