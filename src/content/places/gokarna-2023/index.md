@@ -3,7 +3,7 @@ name: Gokarna, Karnataka
 year: 2023
 order: 1
 
-# Photos show in this order, top to bottom.
+# Photos show in this order, left to right.
 photos:
   - { image: ./surf.jpg, alt: "Standing in the shallows on a beach, looking out to sea" }
   - { image: ./beach.jpg, alt: "A quiet beach seen from under a tree, with a green headland across the bay" }
