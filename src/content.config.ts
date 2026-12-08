@@ -102,6 +102,8 @@ const achievements = defineCollection({
       photo: image().optional(),
       photoAlt: z.string().default(''),
       photoLabel: z.string().default('photo'),
+      /** Optional sentence or two under the line: what I built and what came of it. */
+      note: z.string().default(''),
       /** Optional link shown after the line, e.g. to a project page. */
       link: z.object({ label: z.string(), href: z.string() }).optional(),
     }),
