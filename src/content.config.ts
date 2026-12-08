@@ -130,8 +130,11 @@ const places = defineCollection({
       name: z.string(),
       year: z.number(),
       order: z.number().default(100),
+      /** One photo. Use `photos` instead for a trip with several. */
       photo: image().optional(),
       photoAlt: z.string().default(''),
+      /** Several photos from the same trip, shown top to bottom in this order. */
+      photos: z.array(z.object({ image: image(), alt: z.string().default('') })).default([]),
     }),
 });
 

@@ -180,3 +180,11 @@ photo: ./photo.jpg
 photoAlt: "What the photo shows"
 ---
 ```
+
+A trip with several photos uses `photos` instead of `photo` (shown top to bottom in this order):
+
+```md
+photos:
+  - { image: ./beach.jpg, alt: "What the photo shows" }
+  - { image: ./trail.jpg, alt: "What the photo shows" }
+```
