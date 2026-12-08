@@ -131,7 +131,8 @@ hyphens. Put the entry's photos in the same folder and refer to them as `./photo
    `src/content/achievements/singapore-india-hackathon-2026/index.md`.
 2. Fields: `title`, `line` (short parts joined with a dot, e.g. `[Industry track, what I built]`),
    `result` (the position or result in quotes; `null` shows a dash; leave the field out when there is
-   no result to speak of), `order`, `photo`, `photoAlt`, `photoLabel`, and optional
+   no result to speak of), `note` (optional sentence or two: what I built and what came of it),
+   `order`, `photo`, `photoAlt`, `photoLabel`, and optional
    `link: { label: "...", href: /projects/<slug>/ }`.
 
 ### A volunteering entry

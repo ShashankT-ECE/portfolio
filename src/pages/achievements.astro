@@ -53,6 +53,11 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
                   )}
                 </p>
               )}
+              {data.note && (
+                <p class="support note">
+                  <Val value={data.note} />
+                </p>
+              )}
               {data.link && data.link.href && (
                 <p class="support">
                   <a class="more" href={data.link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
@@ -77,6 +82,10 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
   }
   .card .support {
     margin-top: 0.2rem;
+  }
+  .card .note {
+    margin-top: var(--s-2);
+    max-width: var(--measure-sm);
   }
   /* A one-line text link: widen the hit area to 44px without moving the text. */
   .more {
