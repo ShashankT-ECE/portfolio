@@ -38,7 +38,7 @@ const video: string = site.videoResumeUrl;
       <ul class="rows profiles">
         {shown.map((p) => (
           <li>
-            <a class="row profile" href={p.href} rel="me noopener">
+            <a class="row profile" href={p.href} target="_blank" rel="me noopener">
               <span class="profile-name">
                 <Icon name={p.icon} size={20} />
                 {p.name}

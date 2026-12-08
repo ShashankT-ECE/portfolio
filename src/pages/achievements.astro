@@ -55,7 +55,7 @@ const items = (await getCollection('achievements')).sort((a, b) => a.data.order 
               )}
               {data.link && data.link.href && (
                 <p class="support">
-                  <a class="more" href={data.link.href} rel={external ? 'noopener' : undefined}>
+                  <a class="more" href={data.link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
                     {data.link.label} <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={16} />
                   </a>
                 </p>

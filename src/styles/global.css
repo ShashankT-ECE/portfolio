@@ -74,23 +74,12 @@
   --fade: 160ms ease;
   --lift: -2px;
 
-  color-scheme: light;
+  /* "only" stops browsers that force a dark mode from recolouring the light theme. */
+  color-scheme: only light;
 }
 
-/* Dark values. Applied when the system asks for dark and the visitor has not
-   chosen light, or when the visitor has chosen dark with the toggle. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #1b1a18;
-    --ink: #ede8df;
-    --muted: #b5afa3;
-    --accent: #e0915f;
-    --line: #38342e;
-    --card: #29261f;
-    --on-accent: #1b1a18;
-    color-scheme: dark;
-  }
-}
+/* Dark values. Light is the default for everyone; these apply only after the
+   visitor has chosen dark with the toggle. */
 :root[data-theme='dark'] {
   --paper: #1b1a18;
   --ink: #ede8df;

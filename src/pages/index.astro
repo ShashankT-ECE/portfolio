@@ -112,7 +112,7 @@ const [latest] = await getPosts();
         <h2 class="label" id="home-writing">Latest writing</h2>
         <ul class="rows latest">
           <li>
-            <a class="row" href={latest.url} rel="noopener">
+            <a class="row" href={latest.url} target="_blank" rel="noopener">
               <span class="title">{latest.title}</span>
               <span class="row-meta">
                 <time datetime={latest.publishedAt}>{formatPostDate(latest.publishedAt)}</time>

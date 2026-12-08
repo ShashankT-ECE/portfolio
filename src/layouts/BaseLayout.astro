@@ -25,40 +25,33 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1a18" />
+    <meta name="theme-color" content="#faf7f2" />
+    <!-- The site has its own dark theme. This asks the Dark Reader extension not to recolour it. -->
+    <meta name="darkreader-lock" />
     <script is:inline>
-      // Theme: system by default, the visitor's choice once they use the toggle.
+      // Theme: light by default, dark only after the visitor picks it with the toggle.
       // Runs before first paint so there is no flash.
       (function () {
         var d = document.documentElement;
-        var dark = matchMedia('(prefers-color-scheme: dark)');
         var saved = null;
         try {
           saved = localStorage.getItem('theme');
         } catch (e) {}
-        if (saved === 'dark' || saved === 'light') d.dataset.theme = saved;
+        d.dataset.theme = saved === 'dark' ? 'dark' : 'light';
         d.classList.add('js');
-        function current() {
-          return d.dataset.theme || (dark.matches ? 'dark' : 'light');
-        }
         function sync() {
-          var isDark = current() === 'dark';
-          // Once the visitor has chosen a theme, the browser bar follows it.
-          if (d.dataset.theme) {
-            var metas = document.querySelectorAll('meta[name="theme-color"]');
-            for (var m = 0; m < metas.length; m++) metas[m].content = isDark ? '#1b1a18' : '#faf7f2';
-          }
+          var isDark = d.dataset.theme === 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = isDark ? '#1b1a18' : '#faf7f2';
           var buttons = document.querySelectorAll('[data-theme-toggle]');
           for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', String(isDark));
         }
         sync();
         document.addEventListener('DOMContentLoaded', sync);
-        dark.addEventListener('change', sync);
         document.addEventListener('click', function (e) {
           var t = e.target;
           if (!t || !t.closest || !t.closest('[data-theme-toggle]')) return;
-          var next = current() === 'dark' ? 'light' : 'dark';
+          var next = d.dataset.theme === 'dark' ? 'light' : 'dark';
           d.dataset.theme = next;
           try {
             localStorage.setItem('theme', next);

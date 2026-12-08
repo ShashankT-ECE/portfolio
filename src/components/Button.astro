@@ -19,6 +19,7 @@ const { href, variant = 'default', download = false, external = false, class: cl
       class:list={['btn', variant === 'primary' && 'btn-primary', cls]}
       href={href}
       download={download ? '' : undefined}
+      target={external ? '_blank' : undefined}
       rel={external ? 'noopener' : undefined}
     >
       <slot />

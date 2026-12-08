@@ -24,7 +24,7 @@ const profile = site.links.hashnode;
         <ul class="rows posts">
           {posts.map((post) => (
             <li>
-              <a class="row post" href={post.url} rel="noopener">
+              <a class="row post" href={post.url} target="_blank" rel="noopener">
                 <span class="title">{post.title}</span>{' '}
                 <time class="post-date" datetime={post.publishedAt}>
                   {formatPostDate(post.publishedAt)}
@@ -37,7 +37,7 @@ const profile = site.links.hashnode;
         </ul>
         {profile && (
           <p class="more">
-            <a class="link" href={profile} rel="me noopener">
+            <a class="link" href={profile} target="_blank" rel="me noopener">
               All posts on Hashnode <Icon name="arrow-up-right" size={16} />
             </a>
           </p>
@@ -48,7 +48,7 @@ const profile = site.links.hashnode;
         <p class="muted">I haven't published anything yet. Posts will show up here when I do.</p>
         {profile && (
           <p class="more">
-            <a class="link" href={profile} rel="me noopener">
+            <a class="link" href={profile} target="_blank" rel="me noopener">
               My Hashnode profile <Icon name="arrow-up-right" size={16} />
             </a>
           </p>
