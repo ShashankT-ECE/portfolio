@@ -81,13 +81,13 @@
 /* Dark values. Light is the default for everyone; these apply only after the
    visitor has chosen dark with the toggle. */
 :root[data-theme='dark'] {
-  --paper: #1b1a18;
-  --ink: #ede8df;
-  --muted: #b5afa3;
+  --paper: #202124;
+  --ink: #e8e8ea;
+  --muted: #b2b4b9;
   --accent: #e0915f;
-  --line: #38342e;
-  --card: #29261f;
-  --on-accent: #1b1a18;
+  --line: #3a3c41;
+  --card: #2b2d31;
+  --on-accent: #202124;
   color-scheme: dark;
 }
 
