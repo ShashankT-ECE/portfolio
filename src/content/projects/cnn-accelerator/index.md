@@ -1,7 +1,7 @@
 ---
 title: CNN accelerator on Kria KV260
 shortTitle: CNN accelerator, Kria KV260
-tagline: Neural network inference in FPGA fabric. ROCS 2026 paper.
+tagline: Neural network inference in FPGA fabric.
 summary: "TODO: one sentence that tells a stranger what this is and why it matters."
 year: 2026
 # Filter chips this project appears under. Confirm or edit.
@@ -50,6 +50,4 @@ stack: [SystemVerilog, Vivado, KV260]
 
 links:
   - { label: GitHub, url: "https://github.com/ShashankT-ECE/cnn-accelerator" }
-  # TODO: add the ROCS 2026 paper link. A link with an empty url is not shown.
-  - { label: Paper, url: "" }
 ---

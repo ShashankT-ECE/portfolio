@@ -14,23 +14,22 @@ export interface AcademicEntry {
 export const academics: AcademicEntry[] = [
   {
     title: 'B.E. Electronics and Communication',
-    meta: ['CBIT Hyderabad', 'graduating 2027'],
+    meta: ['Chaitanya Bharathi Institute of Technology, Hyderabad', '2023 to 2027'],
     score: '9.17',
     unit: 'CGPA',
-    // From the approved design. Confirm or edit.
-    tags: ['Digital design', 'VLSI', 'Signals', 'Embedded', 'IoT lab'],
+    tags: ['Digital Electronics', 'CMOS VLSI'],
   },
   {
     title: 'Class 12',
-    meta: ['TODO: school name', 'TODO: board', '2022'],
-    score: null,
+    meta: ['Page Junior College', 'SSC', '2020 to 2022'],
+    score: '96.9',
     unit: '%',
   },
   {
     title: 'Class 10',
-    meta: ['TODO: school name', 'TODO: board', '2020'],
-    score: null,
-    unit: '%',
+    meta: ['Little Flower High School', 'SSC', '2020'],
+    score: '9.8',
+    unit: 'GPA',
   },
 ];
 
@@ -43,11 +42,6 @@ export interface Publication {
   project?: string;
 }
 
-export const publications: Publication[] = [
-  {
-    title: 'TODO: paper title',
-    venue: 'ROCS 2026',
-    url: '',
-    project: 'cnn-accelerator',
-  },
-];
+// No publications to list. Add one as { title, venue, url, project } and the
+// "Publication" section on /academics/ appears on its own.
+export const publications: Publication[] = [];

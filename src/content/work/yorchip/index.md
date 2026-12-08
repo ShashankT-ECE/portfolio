@@ -8,5 +8,5 @@ period: "2026"
 start: "2026"
 nda: true
 
-# logo: ./logo.png
+logo: ./logo.png
 ---
