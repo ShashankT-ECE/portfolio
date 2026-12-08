@@ -13,29 +13,32 @@ import { isEmpty } from '../../lib/todo';
 
 const mods = bike.mods.filter((mod) => !isEmpty(mod));
 const km = bike.kmRidden === null ? null : bike.kmRidden.toLocaleString('en-IN');
-const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+// Newest trip first; `order` breaks ties within a year (higher first).
+const places = (await getCollection('places')).sort(
+  (a, b) => b.data.year - a.data.year || b.data.order - a.data.order,
+);
 const placeSizes = '(min-width: 56rem) 220px, (min-width: 40rem) 45vw, 45vw';
 // A photo in a trip row: up to about 280px wide on a laptop, wider in the scrolling row on a tablet or phone.
 const shotSizes = '(min-width: 56rem) 280px, (min-width: 40rem) 380px, 70vw';
 ---
 
 <BaseLayout
-  title="Travel and riding"
-  description="The bike I ride, what I have changed on it, and the places I have been."
+  title="Travel"
+  description="The bike I ride and the places I have been."
   active="life"
 >
   <a class="back" href="/life/"><Icon name="arrow-left" size={16} /> Life</a>
-  <h1>Travel and riding</h1>
-  <LifeNav current="travel-and-riding" />
+  <h1>Travel</h1>
+  <LifeNav current="travel" />
 
   <div class="top">
     <Photo
       src={findImage('life/bike')}
-      alt="My bike"
+      alt="Sitting on my motorcycle at night with a helmet on, apartment towers behind"
       label="bike photo"
-      ratio="16/9"
+      ratio="4/5"
       eager
-      sizes="(min-width: 40rem) 520px, 100vw"
+      sizes="(min-width: 40rem) 320px, 100vw"
     />
     <section>
       <h2 class="label">The bike</h2>
@@ -185,7 +188,7 @@ const shotSizes = '(min-width: 56rem) 280px, (min-width: 40rem) 380px, 70vw';
   }
   @media (min-width: 40rem) {
     .top {
-      grid-template-columns: minmax(0, 55fr) minmax(0, 41fr);
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
       gap: var(--s-6);
       align-items: start;
     }

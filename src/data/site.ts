@@ -71,7 +71,7 @@ export type NavKey = 'work' | 'projects' | 'academics' | 'achievements' | 'life'
 export const lifePages = [
   { key: 'volunteering', label: 'Volunteering', href: '/life/volunteering/', line: 'NSS, Toastmasters, IETE' },
   { key: 'fitness', label: 'Fitness', href: '/life/fitness/', line: 'Transformation and PRs' },
-  { key: 'travel-and-riding', label: 'Travel and riding', href: '/life/travel-and-riding/', line: 'Bike, mods, places' },
+  { key: 'travel', label: 'Travel', href: '/life/travel/', line: 'Bike and places' },
 ] as const;
 
 // Project filter chips, in the order the design shows them.

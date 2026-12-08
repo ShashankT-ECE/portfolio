@@ -40,7 +40,7 @@ const named = {
   'src/assets/profile': 'profile photo (home page)',
   'src/assets/life/volunteering': 'Volunteering tile (home and Life)',
   'src/assets/life/fitness': 'Fitness tile (home and Life)',
-  'src/assets/life/travel-and-riding': 'Travel and riding tile (home and Life)',
+  'src/assets/life/travel': 'Travel tile (home and Life)',
   'src/assets/life/fitness-before': 'fitness "before" photo',
   'src/assets/life/fitness-now': 'fitness "now" photo',
   'src/assets/life/bike': 'bike photo',
