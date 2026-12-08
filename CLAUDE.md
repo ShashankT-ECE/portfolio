@@ -168,7 +168,8 @@ hyphens. Put the entry's photos in the same folder and refer to them as `./photo
 
 3. Each place is one row on `/life/travel-and-riding/`, top to bottom in `order`. The placeholder
    tiles disappear as soon as one place exists.
-4. Crop off a camera's burned-in date stamp before adding a photo. Never repaint one.
+4. A camera's burned-in date stamp that shows the wrong date is cropped off, never repainted. A
+   correct one can stay unless Shashank asks for it to go.
 
 ### A fitness record
 
