@@ -156,8 +156,9 @@ hyphens. Put the entry's photos in the same folder and refer to them as `./photo
    ---
    ```
 
-2. For a trip with several photos, list them under `photos` instead of `photo`. They show top to
-   bottom in that order, each in its own shape (see `src/content/places/gokarna-2023/index.md`):
+2. For a trip with several photos, list them under `photos` instead of `photo`. They show in one
+   row, left to right in that order, each in its own shape and all the same height (see
+   `src/content/places/gokarna-2023/index.md`). On a phone or tablet the row scrolls sideways.
 
    ```md
    photos:
@@ -165,8 +166,8 @@ hyphens. Put the entry's photos in the same folder and refer to them as `./photo
      - { image: ./trail.jpg, alt: "What the photo shows" }
    ```
 
-3. Each place is one column on `/life/travel-and-riding/`, filled from the left in `order`. The
-   placeholder tiles disappear as soon as one place exists.
+3. Each place is one row on `/life/travel-and-riding/`, top to bottom in `order`. The placeholder
+   tiles disappear as soon as one place exists.
 4. Crop off a camera's burned-in date stamp before adding a photo. Never repaint one.
 
 ### A fitness record

@@ -181,7 +181,7 @@ photoAlt: "What the photo shows"
 ---
 ```
 
-A trip with several photos uses `photos` instead of `photo` (shown top to bottom in this order):
+A trip with several photos uses `photos` instead of `photo` (one row, left to right in this order):
 
 ```md
 photos:
