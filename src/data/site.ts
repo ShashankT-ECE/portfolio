@@ -21,7 +21,8 @@ export const site = {
     "Final-year ECE at CBIT Hyderabad. I work on FPGAs, RTL design and verification, and I'm learning to make hardware fast enough for trading systems. Outside the lab I ride, lift, travel and volunteer.",
 
   // Shown under the heading on /life/.
-  lifeIntro: 'TODO: a short paragraph in my own words about who I am outside work.',
+  lifeIntro:
+    'Outside engineering I like eating good food, travelling and coming across the most unique, unexpected things. My favourite pastime is roaming the streets on the bike with friends, talking to people and trying things I never imagined would exist. I love adventure sports too.',
 
   // Shown under the heading on /writing/. Wording is from the approved design.
   writingIntro: 'Notes on FPGAs, verification and PCB design, written on Hashnode.',
