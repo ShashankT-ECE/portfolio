@@ -144,7 +144,7 @@ const description = isTodo(p.tagline) || isEmpty(p.tagline) ? `${p.title}, a pro
           <ul class="links" aria-label="Links">
             {links.map((link) => (
               <li>
-                <a class="link" href={link.url} rel="noopener">{link.label}<Icon name="arrow-up-right" size={16} /></a>
+                <a class="link" href={link.url} target="_blank" rel="noopener">{link.label}<Icon name="arrow-up-right" size={16} /></a>
               </li>
             ))}
           </ul>

@@ -5,6 +5,7 @@ import Button from '../components/Button.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { site } from '../data/site';
 import { resumeHref } from '../lib/files';
+import { emailHref } from '../lib/email';
 
 const profiles: { name: string; href: string; icon: IconName; handle?: string }[] = [
   { name: 'GitHub', href: site.links.github, icon: 'github', handle: site.links.githubHandle },
@@ -28,7 +29,7 @@ const video: string = site.videoResumeUrl;
   {
     site.email && (
       <p class="email">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={emailHref(site.email)} target="_blank" rel="noopener">{site.email}</a>
       </p>
     )
   }
@@ -38,7 +39,7 @@ const video: string = site.videoResumeUrl;
       <ul class="rows profiles">
         {shown.map((p) => (
           <li>
-            <a class="row profile" href={p.href} rel="me noopener">
+            <a class="row profile" href={p.href} target="_blank" rel="me noopener">
               <span class="profile-name">
                 <Icon name={p.icon} size={20} />
                 {p.name}

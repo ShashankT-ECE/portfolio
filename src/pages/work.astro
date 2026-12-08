@@ -130,6 +130,10 @@ const description = roles.length > 0 ? `My work experience at ${companies}.` : '
     display: block;
     width: var(--logo);
   }
+  /* A hairline so a logo on a white square still has an edge on the paper. */
+  .logo :global(.photo) {
+    border: 1px solid var(--line);
+  }
   .who {
     grid-area: who;
     display: flex;

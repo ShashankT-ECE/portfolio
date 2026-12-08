@@ -8,6 +8,7 @@ import Photo from '../components/Photo.astro';
 import Val from '../components/Val.astro';
 import { site, lifePages } from '../data/site';
 import { resumeHref } from '../lib/files';
+import { emailHref } from '../lib/email';
 import { findImage } from '../lib/images';
 import { getPosts, formatPostDate } from '../lib/hashnode';
 
@@ -38,7 +39,7 @@ const [latest] = await getPosts();
       <div class="btn-row hero-actions">
         <Button href={resumeHref()} variant="primary" download>Download resume</Button>
         <Button href={site.videoResumeUrl} external>Video resume</Button>
-        <Button href={site.email ? `mailto:${site.email}` : ''}>{site.email}</Button>
+        <Button href={emailHref(site.email)} external>{site.email}</Button>
       </div>
     </div>
   </header>
@@ -112,7 +113,7 @@ const [latest] = await getPosts();
         <h2 class="label" id="home-writing">Latest writing</h2>
         <ul class="rows latest">
           <li>
-            <a class="row" href={latest.url} rel="noopener">
+            <a class="row" href={latest.url} target="_blank" rel="noopener">
               <span class="title">{latest.title}</span>
               <span class="row-meta">
                 <time datetime={latest.publishedAt}>{formatPostDate(latest.publishedAt)}</time>

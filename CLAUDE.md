@@ -18,6 +18,7 @@ Personal portfolio of Tumuluri Shashank. Static Astro site, no backend, no frame
 - **Never invent facts.** No numbers, dates, results, roles or quotes about Shashank that he has not given.
   Anything unknown stays a marked placeholder (see below) and is mentioned to him.
 - Copy is plain first person. No marketing language, no exclamation marks, no emoji.
+- The site opens in the light theme for everyone. Dark applies only after a visitor uses the toggle.
 - Static only. No UI kits, no animation libraries, no client framework. The only scripts are the inline
   theme toggle (in `BaseLayout.astro`) and the project tag filter (in `src/pages/projects/index.astro`).
 - Colours, type sizes and spacing come from the tokens at the top of `src/styles/global.css`. Nothing
@@ -174,7 +175,8 @@ Edit `src/data/bike.ts`: `model`, `mods` (list), `kmRidden` (number). Photo: `sr
 ### Academics
 
 Edit `src/data/academics.ts`. Scores and years only; never add documents or marksheets.
-`score` is a string such as `"9.17"`; `null` shows a dash. The publication's `url` links to the paper;
+`score` is a string such as `"9.17"`; `null` shows a dash. `publications` is empty, so the Publication
+section is hidden; add an entry only for a paper Shashank confirms. Its `url` links to the paper;
 while it is empty the row links to the project page named in `project`.
 
 ### Site-wide things
@@ -186,6 +188,8 @@ while it is empty the row links to the project page named in `project`.
 | Profile photo | `src/assets/profile.jpg` (square crop works best) |
 | Home and Life tiles | `src/assets/life/volunteering.jpg`, `fitness.jpg`, `travel-and-riding.jpg` |
 | About text, links, email | `src/data/site.ts` |
+| Where the email links go | `src/lib/email.ts` (opens a new Gmail message in a new tab) |
+| Company logos on Work | `logo.png` in the role's folder. Use a square file; pad a wide wordmark to a square first, or it is cropped. |
 | Writing posts | Create a blog on Hashnode, then set `hashnode.blogHost` in `src/data/site.ts` (see below) |
 | College name for search engines | `college` in `src/data/site.ts` |
 | Analytics | Set `analyticsToken` in `src/data/site.ts`, or the `PUBLIC_CF_ANALYTICS_TOKEN` environment variable on the host |

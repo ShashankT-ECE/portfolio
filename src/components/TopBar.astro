@@ -142,14 +142,6 @@ const isActive = (label: string) => label.toLowerCase() === active;
   :global([data-theme='dark']) .theme-toggle :global(.i-moon) {
     display: none;
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .theme-toggle :global(.i-sun) {
-      display: block;
-    }
-    :global(:root:not([data-theme='light'])) .theme-toggle :global(.i-moon) {
-      display: none;
-    }
-  }
 
   /* Phone menu */
   .menu summary {
