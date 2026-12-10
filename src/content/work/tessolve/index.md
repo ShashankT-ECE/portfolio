@@ -11,10 +11,9 @@ photoAlt: ""
 photoLabel: team or desk photo
 
 points:
-  - Learnt SystemVerilog
-  - Gained exposure to real semiconductor engineering workflows
+  - Built foundations in digital electronics, Verilog and SystemVerilog
+  - Gained exposure to real engineering workflows
   - Worked on agentic digital design systems
 
-# From the approved design. Confirm or edit.
-tags: [SystemVerilog, UVM, Coverage]
+tags: [Digital electronics, Verilog, SystemVerilog]
 ---
