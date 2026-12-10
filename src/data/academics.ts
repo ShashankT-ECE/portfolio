@@ -17,7 +17,7 @@ export const academics: AcademicEntry[] = [
     meta: ['Chaitanya Bharathi Institute of Technology, Hyderabad', '2023 to 2027'],
     score: '9.17',
     unit: 'CGPA',
-    tags: ['Digital Electronics', 'CMOS VLSI'],
+    tags: ['Digital Electronics', 'CMOS VLSI', 'Verilog'],
   },
   {
     title: 'Class 12',
